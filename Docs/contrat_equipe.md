@@ -27,8 +27,8 @@ Bien que la polyvalence soit requise et que chacun doive contribuer techniquemen
 ## 3. Engagements, Ponctualité et Qualité
 
 * **Présence :** La présence est obligatoire lors des séances encadrées, des réunions IC et des soutenances ALE. En cas d'absence justifiée ou de problème de santé, le membre concerné s'engage à prévenir le groupe le plus tôt possible, au minimum 2 jours avant.
-* **Respect strict des échéances :** Le projet impose des dépôts Moodle avec des deadlines strictes (généralement le dimanche à 23h en semaines 48, 49, 50, 51). Pour éviter tout risque, les livrables individuels devront être poussés sur GitHub et finalisés **au minimum 24h avant l'échéance** pour permettre la relecture croisée.
-* **Solidarité technique :** Le projet requiert de faire le lien entre différentes technologies (Base de données locale et PHP, lancement de scripts Python depuis JavaFX). Si un membre est bloqué plus de 2 heures sur un problème technique (ex. : implémentation de l'énergie verte en Python ou d'un trigger complexe), il s'engage à appeler à l'aide sur le groupe de discussion plutôt que de rester isolé.
+* **Respect strict des échéances :** Le projet impose des dépôts Moodle avec des deadlines strictes. Pour éviter tout risque, les livrables individuels devront être poussés sur GitHub et finalisés **au minimum 24h avant l'échéance** pour permettre la relecture croisée.
+* **Solidarité technique :** Le projet requiert de faire le lien entre différentes technologies. Si un membre est bloqué plus de 2 heures sur un problème technique, il s'engage à appeler à l'aide sur le groupe de discussion plutôt que de rester isolé.
 
 ## 4. Résolution des Problèmes et Recadrage
 
