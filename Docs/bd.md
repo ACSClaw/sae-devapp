@@ -26,9 +26,8 @@
 
 *Réalisé sur Draw.io :*
 
-```markdown
 [Diagramme de classes](https://github.com/ACSClaw/sae-devapp/blob/main/Docs/schema-relationnel-G2A8.png)
-```
+
 
 ---
 
