@@ -13,8 +13,8 @@ Ce dépôt regroupe l'ensemble du code source, de la documentation de conception
 | :--- | :--- | :--- |
 | **Saykhanov Oumar-Ali** | Scrum Master | [@oumarali-afk](https://github.com/oumarali-afk) |
 | **Pegot Mathys** | Product Owner | [@hexootik](https://github.com/hexootik) |
-| **Gardies Sasha** | Développeur *(rôle complémentaire à préciser)* | [@SashaG-4A](https://github.com/SashaG-4A) |
-| **Belmeddah Amir** | Développeur *(rôle complémentaire à préciser)* | [@ACSClaw](https://github.com/ACSClaw) |
+| **Gardies Sasha** | Développeur  | [@SashaG-4A](https://github.com/SashaG-4A) |
+| **Belmeddah Amir** | Développeur | [@ACSClaw](https://github.com/ACSClaw) |
 
 ---
 
