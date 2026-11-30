@@ -27,7 +27,7 @@
 *Réalisé sur Draw.io :*
 
 ```markdown
-![Diagramme de classes](chemin/vers/diagramme_classes.png)
+[Diagramme de classes](sae-devapp/Docs/schema-relationnel-G2A8.png)
 ```
 
 ---
