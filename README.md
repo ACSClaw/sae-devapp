@@ -46,13 +46,7 @@ Ce dépôt regroupe l'ensemble du code source, de la documentation de conception
 
 ## Arborescence du dépôt
 
-```text
-├── docs/                  # Conception (UC, Classes métiers, DSS, SEP, Charte, Audit)
-├── sql/                   # Scripts BD (création, insertions, procédures stockées, triggers)
-├── web/                   # Code source PHP du site e-commerce
-├── app-java-python/       # Interface JavaFX et scripts Python
-└── tests/                 # Fichiers de tests, traces d'exécution et Cahier de recette
-```
+
 
 ---
 
