@@ -46,7 +46,29 @@ Ce dépôt regroupe l'ensemble du code source, de la documentation de conception
 
 ## Arborescence du dépôt
 
-
+```text
+├── Docs/
+│   ├── US/                             # User Stories classées par rôle (Admin, Client, Visiteur)
+│   ├── bd.md                           # Schéma relationnel et dictionnaire de données
+│   ├── contrat_equipe.md               # Contrat d'équipe (PoseTonBlock — Groupe 2A8)
+│   ├── schema-relationnel-G2A8.drawio  # Source Draw.io du schéma de BD
+│   └── schema-relationnel-G2A8.png     # Export image du schéma de BD
+├── Partie PHP-Web/
+│   ├── assets/css/                     # Feuilles de style du site e-commerce
+│   ├── includes/                       # Composants réutilisables (header, footer, connexion BD...)
+│   └── *.php                           # Pages du site (categories, produit, panier, avis, connexion...)
+├── Partie-Java/
+│   └── V_EXEC/src/main/
+│       ├── java/fr/iutblagnac/s3/      # Code source Java / JavaFX (configuration, logique...)
+│       └── resources/fr/iutblagnac/s3/ # Vues FXML (ex. ConfigurationPane.fxml)
+└── Partie-Python/
+    ├── Code/
+    │   ├── algorithmes/                # Politiques d'ordonnancement (fifo.py, round_robin.py...)
+    │   ├── gestion_fichiers.py         # Lecture/écriture CSV et JSON
+    │   └── main.py                     # Point d'entrée de la simulation Python
+    ├── Inputs/                         # Jeux de tests en entrée (config.txt, energie.csv, processus.csv, ressources.json)
+    └── Outputs/                        # Résultats générés par les tests
+```
 
 ---
 
