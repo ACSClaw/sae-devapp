@@ -22,14 +22,14 @@ Ce dépôt regroupe l'ensemble du code source, de la documentation de conception
 
 | Date | Semaine | Sprint | Horaires |
 | :--- | :---: | :---: | :--- |
-| Jeudi 12/11/2026 | Sem 46 | Sprint 0 | *À préciser* |
-| Vendredi 20/11/2026 | Sem 47 | Sprint 1 | *À préciser* |
+| Jeudi 12/11/2026 | Sem 46 | Sprint 0 | Journée |
+| Vendredi 20/11/2026 | Sem 47 | Sprint 1 | Journée |
 | Mardi 24/11/2026 | Sem 48 | Sprint 1 | 14h15 – 17h10 |
 | Mardi 01/12/2026 | Sem 49 | Sprint 2 | 14h15 – 17h10 |
 | Vendredi 04/12/2026 | Sem 49 | Sprint 2 | 08h00 – 12h30 |
 | Lundi 07/12/2026 | Sem 50 | Sprint 2 | 14h15 – 17h10 |
 | Mercredi 09/12/2026 | Sem 50 | Sprint 2 | 14h15 – 17h10 |
-| Mardi 15/12/2026 | Sem 51 | Sprint 3 | *À préciser* |
+| Mardi 15/12/2026 | Sem 51 | Sprint 3 | Journée |
 | Mercredi 16/12/2026 | Sem 51 | Sprint 3 | 14h15 – 17h10 |
 | Jeudi 17/12/2026 | Sem 51 | Sprint 3 | 09h30 – 12h30 |
 
