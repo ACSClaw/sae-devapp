@@ -72,10 +72,10 @@ Ce dépôt regroupe l'ensemble du code source, de la documentation de conception
 ## Suivi et retours d'évaluation (EP)
 
 ### Sprint 1 *(Sem 47-48)*
-* **Retours d'évaluation :** *Espace réservé aux commentaires de l'enseignante.*
+* **Retours d'évaluation :** 
 
 ### Sprint 2 *(Sem 49-50)*
-* **Retours d'évaluation :** *Espace réservé aux commentaires de l'enseignante.*
+* **Retours d'évaluation :** 
 
 ### Sprint 3 — Final *(Sem 51 - Sem 1)*
-* **Retours d'évaluation :** *Espace réservé aux commentaires de l'enseignante.*
+* **Retours d'évaluation :** 
