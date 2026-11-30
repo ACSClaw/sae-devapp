@@ -61,7 +61,7 @@ Ce dépôt regroupe l'ensemble du code source, de la documentation de conception
 
 * [Contrat d'équipe](docs/contrat_equipe.md)
 * [Documentation de conception (UC, Classes métiers, DSS)](docs/conception.md)
-* [Base de données (Dictionnaire de données & Schéma relationnel)](docs/bd.md)
+* [Base de données (Dictionnaire de données & Schéma relationnel)](https://github.com/ACSClaw/sae-devapp/blob/main/Docs/bd.md)
 * [Charte graphique & SEP](docs/web.md)
 * [Documentation utilisateur](docs/utilisateur.md)
 * [Cahier de recette (PHP)](tests/cahier_recette.md)
