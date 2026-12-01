@@ -1,4 +1,8 @@
-<?php $pageTitle = 'Connexion'; ?>
+<?php $pageTitle = 'Connexion';
+$imagePath ='assets/v1.webp';
+$altText = 'The Star Land Company';
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -8,15 +12,26 @@
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="auth-body">
-<a class="auth-home" href="index.php"><span class="mini-orbit" aria-hidden="true"></span> The Star Land Company</a>
+ <img src="<?= htmlspecialchars($imagePath, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($altText, ENT_QUOTES, 'UTF-8') ?>"
+        </a>
 <main class="auth-main">
     <section class="auth-card">
         <h1>Connexion</h1>
         <p class="auth-subtitle">Entrez vos informations de connexion.</p>
-        <div class="fake-input">Entrez votre adresse email</div>
-        <div class="fake-input">Mot de passe</div>
+                <form action="connexion.php" method="post">
+        <label for="email">E-mail :</label>
+        <input type="email" id="email" name="email" required>
+        </br>
+        <label for="nom">Nom :</label>
+        <input type="text" id="nom" name="nom" required>
+        </br>
+        <button type="submit">Envoyer</button>
+        </br>
+        
+
+        </form>
+        </br>
         <a class="forgot-link" href="#">Mot de passe oublié ?</a>
-        <div class="button button-light auth-button">Connexion</div>
         <p class="auth-switch">Vous n’avez pas de compte ? <a href="inscription.php">Inscription</a></p>
     </section>
 </main>

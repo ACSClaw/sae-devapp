@@ -2,3 +2,7 @@ __pycache__
 .DS_Store
 target/
 pom.xml
+composer.json
+composer.phar
+composer.lock
+vendor/

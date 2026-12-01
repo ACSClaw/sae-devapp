@@ -1,6 +1,12 @@
+<?php
+$pageTitle = $pageTitle ?? 'The Star Land Company';
+$imagePath ='assets/v2.webp';
+$altText = 'The Star Land Company';
+?>
 </main>
 <footer class="site-footer" id="contact">
-    <a class="footer-mark" href="index.php" aria-label="Retour à l’accueil"><span>TSLC</span></a>
+    <img src="<?= htmlspecialchars($imagePath, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($altText, ENT_QUOTES, 'UTF-8') ?>"
+        </a>
     <div class="footer-contact">
         <strong>The Star Land Company</strong>
         <span>Adresse 1</span>
