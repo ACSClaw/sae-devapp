@@ -2064,7 +2064,7 @@ p {
     }
 }
 
-/* ===== Non utilisé actuellement : accueil (bannière, univers), .card et .cta ===== */
+/* ===== Accueil — index.php (bannière, univers, bandeau) ; .card et .cta non utilisés ===== */
 
 .card {
   width: min(400px, 90vw);
@@ -2260,7 +2260,45 @@ p {
 }
 
 .featured-section {
-    padding-bottom: 80px;
+    padding-top: 64px;
+    padding-bottom: 16px;
+}
+
+.reassurance {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+}
+
+.reassurance b {
+    display: block;
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.reassurance span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.card-rating {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.card-rating .stars {
+    color: #f1c36d;
+    letter-spacing: 1px;
+}
+
+.old-price {
+    margin-left: 6px;
+    color: var(--muted);
 }
 
 .universe-grid {
@@ -2411,6 +2449,11 @@ p {
 }
 
 @media (max-width: 680px) {
+    .reassurance {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
     .home-hero {
         grid-template-columns: 1fr;
         min-height: 650px;
