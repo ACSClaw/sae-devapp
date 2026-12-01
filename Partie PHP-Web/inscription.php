@@ -1,3 +1,7 @@
+<?php $pageTitle = 'Inscription';
+$imagePath ='assets/v1.webp';
+$altText = 'The Star Land Company';
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -7,19 +11,34 @@
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="auth-body">
-<a class="auth-home" href="index.php"><span class="mini-orbit" aria-hidden="true"></span> The Star Land Company</a>
+<img src="<?= htmlspecialchars($imagePath, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($altText, ENT_QUOTES, 'UTF-8') ?>"
+        </a>
 <main class="auth-main">
     <section class="auth-card signup-card">
         <h1>Inscription</h1>
         <div class="signup-fields">
-            <div class="fake-input">Nom</div>
-            <div class="fake-input">Pénom</div>
-            <div class="fake-input">Entrez votre email</div>
-            <div class="fake-input">Entrez un mot de passe</div>
-            <div class="password-meter"><span></span></div>
-            <div class="fake-input">Confirmez le mot de passe</div>
-        </div>
-        <div class="button button-light auth-button">Inscription</div>
+            <p class="auth-subtitle">Entrez vos informations de connexion.</p>
+                <form action="connexion.php" method="post">
+                    <label for="nom">Nom :</label>
+        <input type="text" id="nom" name="nom" required>
+        </br>
+        <label for="nom">Prénom :</label>
+        <input type="text" id="prenom" name="prenom" required>
+        </br>
+        <label for="email">E-mail :</label>
+        <input type="email" id="email" name="email" required>
+        </br>
+        <label for="nom">Mot de Passe :</label>
+        <input type="text" id="mdp" name="motdepasse" required>
+        </br>
+        <label for="nom"> Confirmer votre Mot de Passe :</label>
+        <input type="text" id="confirmmdp" name="confirmmotdepasse" required>
+        </br>
+        <button type="submit">Envoyer</button>
+        </br>
+        
+
+        </form>
     </section>
 </main>
 </body>
