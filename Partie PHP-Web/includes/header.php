@@ -1,6 +1,8 @@
 <?php
 $pageTitle = $pageTitle ?? 'The Star Land Company';
 $activePage = $activePage ?? '';
+$imagePath ='assets/v1.webp';
+$altText = 'The Star Land Company';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -14,9 +16,8 @@ $activePage = $activePage ?? '';
 <body>
 <header class="site-header">
     <div class="header-main">
-        <a class="brand" href="index.php" aria-label="The Star Land Company, accueil">
-            <span class="brand-orbit" aria-hidden="true"><span></span></span>
-            <span class="brand-name">THE<br>STAR LAND<br>COMPANY</span>
+        
+        <img src="<?= htmlspecialchars($imagePath, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($altText, ENT_QUOTES, 'UTF-8') ?>">
         </a>
         <div class="header-content">
             <nav class="primary-nav" aria-label="Navigation principale">
