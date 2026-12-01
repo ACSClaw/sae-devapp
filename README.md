@@ -93,6 +93,8 @@ Ce dépôt regroupe l'ensemble du code source, de la documentation de conception
 
 ## Suivi et retours d'évaluation (EP)
 
+![](https://docs.google.com/spreadsheets/d/e/2PACX-1vTc3HJJ9iSI4aa2I9a567wX1AUEmgGrQsPl7tHGSAJ_Z-lzWXwYhlhcVIhh5vCJxoxHXYKjSLetP6NS/pubchart?oid=881427875&format=image)
+
 ### Sprint 1 *(Sem 47-48)*
 * **Retours d'évaluation :** 
 
