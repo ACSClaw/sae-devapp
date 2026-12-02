@@ -1,7 +1,7 @@
 <?php
 $pageTitle = $pageTitle ?? 'The Star Land Company';
 $activePage = $activePage ?? '';
-$imagePath ='assets/v1.webp';
+$imagePath ='assets/images/v1.webp';
 $altText = 'The Star Land Company';
 ?>
 <!DOCTYPE html>
@@ -17,7 +17,7 @@ $altText = 'The Star Land Company';
 <header class="site-header">
     <div class="header-main">
         
-        <img src="<?= htmlspecialchars($imagePath, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($altText, ENT_QUOTES, 'UTF-8') ?>">
+        <a href="index.php"><img src="<?= htmlspecialchars($imagePath, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($altText, ENT_QUOTES, 'UTF-8') ?>">
         </a>
         <div class="header-content">
             <nav class="primary-nav" aria-label="Navigation principale">
@@ -29,10 +29,13 @@ $altText = 'The Star Land Company';
                 <a href="categories.php">Édition limitée</a>
             </nav>
             <div class="header-tools">
-                <div class="search-visual" aria-label="Recherche décorative">
-                    <span class="search-icon" aria-hidden="true"></span>
-                    <span>Recherche</span>
-                </div>
+                <form class="search-visual" action="categories.php" method="get" role="search">
+                    <label class="visually-hidden" for="site-search">Rechercher un produit</label>
+                    <input id="site-search" type="search" name="q" placeholder="Rechercher un produit">
+                    <button type="submit" aria-label="Rechercher">
+                        <span class="search-icon" aria-hidden="true"></span>
+                    </button>
+                </form>
                 <div class="utility-links">
                     <a class="utility-icon help-icon" href="index.php#contact" aria-label="Aide">?</a>
                     <a class="utility-icon user-icon" href="connexion.php" aria-label="Connexion"></a>

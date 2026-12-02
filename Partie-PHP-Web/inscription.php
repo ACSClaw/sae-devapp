@@ -1,5 +1,5 @@
 <?php $pageTitle = 'Inscription';
-$imagePath ='assets/v1.webp';
+$imagePath ='assets/images/v1.webp';
 $altText = 'The Star Land Company';
 ?>
 <!DOCTYPE html>
@@ -11,7 +11,7 @@ $altText = 'The Star Land Company';
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="auth-body">
-<img src="<?= htmlspecialchars($imagePath, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($altText, ENT_QUOTES, 'UTF-8') ?>"
+<a href="index.php"><img src="<?= htmlspecialchars($imagePath, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($altText, ENT_QUOTES, 'UTF-8') ?>"
         </a>
 <main class="auth-main">
     <section class="auth-card signup-card">
