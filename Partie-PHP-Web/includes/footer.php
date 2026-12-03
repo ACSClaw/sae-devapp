@@ -1,11 +1,11 @@
 <?php
 $pageTitle = $pageTitle ?? 'The Star Land Company';
-$imagePath ='assets/v2.webp';
+$imagePath ='assets/images/v2.webp';
 $altText = 'The Star Land Company';
 ?>
 </main>
 <footer class="site-footer" id="contact">
-    <img src="<?= htmlspecialchars($imagePath, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($altText, ENT_QUOTES, 'UTF-8') ?>"
+    <img src="<?= htmlspecialchars($imagePath, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($altText, ENT_QUOTES, 'UTF-8') ?>">
         </a>
     <div class="footer-contact">
         <strong>The Star Land Company</strong>
