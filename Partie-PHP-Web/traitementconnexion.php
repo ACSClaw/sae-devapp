@@ -1,5 +1,5 @@
 <?php
-require_once 'init_session.php';
+require_once 'verif.php';
 require_once 'connect.inc.php';
 
 $email = trim($_POST['email'] ?? '');
@@ -66,5 +66,5 @@ if (!empty($_SESSION['panier'])) {
     unset($_SESSION['panier']);
 }
 
-header("Location: accueil.php");
+header("Location: index.php");
 exit();
