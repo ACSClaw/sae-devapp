@@ -39,7 +39,7 @@ public class GanttController {
 
     @FXML
     public void initialize() {
-        Path fichierConfig = Path.of("Inputs", "Test1", "config.txt");
+        Path fichierConfig = Path.of("src-python", "Inputs", "Test1", "config.txt");
         if (Files.exists(fichierConfig)) {
             chargerDepuisConfig(fichierConfig);
         }

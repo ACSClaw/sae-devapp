@@ -1,8 +1,0 @@
-fichier_ressources=Inputs/Test1/ressources.json
-fichier_processus=Inputs/Test1/processus.csv
-fichier_energie=Inputs/Test1/energie.csv
-fichier_sortie_global=Outputs/Test1/allocation_global.csv
-fichier_sortie_detaille=Outputs/Test1/allocation_detaille.csv
-fichier_sortie_metriques=Outputs/Test1/metriques.csv
-politiques_a_exec=FIFO,RR
-quantum=2

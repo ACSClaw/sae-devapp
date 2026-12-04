@@ -1,0 +1,8 @@
+fichier_ressources=src-python/Inputs/Test1/ressources.json
+fichier_processus=src-python/Inputs/Test1/processus.csv
+fichier_energie=src-python/Inputs/Test1/energie.csv
+fichier_sortie_global=src-python/Outputs/Test1/allocation_global.csv
+fichier_sortie_detaille=src-python/Outputs/Test1/allocation_detaille.csv
+fichier_sortie_metriques=src-python/Outputs/Test1/metriques.csv
+politiques_a_exec=FIFO,RR
+quantum=2
