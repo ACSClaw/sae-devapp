@@ -126,20 +126,7 @@ public class ConfigurationPane extends VBox {
      */
     @FXML
     private void clicEnregistrer() {
-        if (fichier != null) {
-            enregistrer(fichier);
-        }
-    }
-
-    /**
-     * Action du bouton "Enregistrer sous…" : demande d'abord où écrire.
-     */
-    @FXML
-    private void clicEnregistrerSous() {
-        Path choisi = demander("Enregistrer la configuration", "*.txt", true, trouverDepart());
-        if (choisi != null) {
-            enregistrer(choisi);
-        }
+        enregistrer();
     }
 
     /**
@@ -283,26 +270,41 @@ public class ConfigurationPane extends VBox {
     }
 
     /**
-     * Enregistre le formulaire, sauf s'il contient des erreurs.
-     *
-     * @param cible fichier à écrire
+     * Enregistre le formulaire dans le config.txt ouvert, sauf s'il contient des erreurs.
+     * Les fichiers de sortie sont toujours placés dans Configuration.DOSSIER_SORTIES.
      */
-    private void enregistrer(Path cible) {
+    private void enregistrer() {
+        //si fichier == null → afficherErreur() [methode en bas du fichier] puis return
+        if(fichier == null){
+            afficherErreur("Aucune configuration ouverte");
+            return;
+        }
         Map<String, String> nouvelles = lireFormulaire();
-        List<String> erreurs = Configuration.verifier(nouvelles, racine);
-        if (!erreurs.isEmpty()) {
-            afficherErreur("Non enregistré :\n" + String.join("\n", erreurs));
+
+        //pour chaque cle de Configuration.SORTIES, remplacer sa valeur par
+        //DOSSIER_SORTIES + "/" + nom du fichier saisi (Path.of(...).getFileName())
+
+        for(String cle : Configuration.SORTIES){
+            String saisi = nouvelles.get(cle);
+            if(saisi.isBlank()) {
+                continue; // passe directement à la clé suivante
+            }
+            String nom = Path.of(saisi).getFileName().toString();
+            nouvelles.put(cle, Configuration.DOSSIER_SORTIES + "/" + nom);
+        }
+
+        //si la liste n'est pas vide → afficherErreur("Non enregistré :\n" + ...) puis return
+        Configuration.verifier(nouvelles, racine);
+
+        //(en cas d'erreur → afficherErreur("Écriture impossible : " + fichier) puis return)
+        try{
+            Configuration.ecrire(nouvelles, fichier);
+        }catch(Exception e){
+            afficherErreur("Ecriture impoossible : " + fichier);
             return;
         }
-        try {
-            Configuration.ecrire(nouvelles, cible);
-        } catch (IOException e) {
-            afficherErreur("Écriture impossible : " + cible);
-            return;
-        }
-        // Après un "Enregistrer sous", le nouveau fichier devient celui qui est ouvert
-        ouvrir(cible);
-        succes.setVisible(true);
+        ouvrir(fichier);
+        setVisible(true);
     }
 
     /**

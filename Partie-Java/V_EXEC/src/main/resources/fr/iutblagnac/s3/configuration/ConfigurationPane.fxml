@@ -79,7 +79,6 @@
             <children>
                 <Button mnemonicParsing="false" onAction="#choisirConfig" text="Ouvrir…" />
                 <Button defaultButton="true" mnemonicParsing="false" onAction="#clicEnregistrer" text="Enregistrer" />
-                <Button mnemonicParsing="false" onAction="#clicEnregistrerSous" text="Enregistrer sous…" />
             </children>
         </HBox>
         <StackPane alignment="TOP_LEFT">
