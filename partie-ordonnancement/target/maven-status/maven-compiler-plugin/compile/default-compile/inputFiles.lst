@@ -1,0 +1,12 @@
+/Users/amir/sae-devapp/partie-ordonnancement/src/main/java/fr/iutblagnac/s3/configuration/App.java
+/Users/amir/sae-devapp/partie-ordonnancement/src/main/java/fr/iutblagnac/s3/configuration/Configuration.java
+/Users/amir/sae-devapp/partie-ordonnancement/src/main/java/fr/iutblagnac/s3/configuration/ConfigurationPane.java
+/Users/amir/sae-devapp/partie-ordonnancement/src/main/java/fr/iutblagnac/s3/configuration/GanttController.java
+/Users/amir/sae-devapp/partie-ordonnancement/src/main/java/fr/iutblagnac/s3/configuration/GanttPrecesseur.java
+/Users/amir/sae-devapp/partie-ordonnancement/src/main/java/fr/iutblagnac/s3/configuration/InfoProcessus.java
+/Users/amir/sae-devapp/partie-ordonnancement/src/main/java/fr/iutblagnac/s3/configuration/Launcher.java
+/Users/amir/sae-devapp/partie-ordonnancement/src/main/java/fr/iutblagnac/s3/configuration/LecteurCsv.java
+/Users/amir/sae-devapp/partie-ordonnancement/src/main/java/fr/iutblagnac/s3/configuration/ProcessusBarRenderer.java
+/Users/amir/sae-devapp/partie-ordonnancement/src/main/java/fr/iutblagnac/s3/configuration/ResultatOrdonnancement.java
+/Users/amir/sae-devapp/partie-ordonnancement/src/main/java/fr/iutblagnac/s3/configuration/TickDatelineModel.java
+/Users/amir/sae-devapp/partie-ordonnancement/src/main/java/fr/iutblagnac/s3/configuration/Tranche.java

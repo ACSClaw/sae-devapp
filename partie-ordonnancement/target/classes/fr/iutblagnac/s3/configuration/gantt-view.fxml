@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="fr.iutblagnac.s3.configuration.GanttController"
+            prefWidth="1050" prefHeight="620">
+
+    <top>
+        <HBox fx:id="barreFiltre" spacing="12" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Processus affichés :" style="-fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <StackPane fx:id="ganttContainer"/>
+    </center>
+
+</BorderPane>

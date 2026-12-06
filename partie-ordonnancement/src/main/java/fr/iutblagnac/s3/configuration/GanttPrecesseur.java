@@ -11,12 +11,12 @@ import com.flexganttfx.view.graphics.GraphicsBase;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.TreeTableView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.time.format.DateTimeFormatter;
@@ -62,27 +62,27 @@ public class GanttPrecesseur {
 
     /**
      * Initialise la vue JavaFX et charge la configuration d'exemple si elle est
-     * disponible depuis le répertoire de lancement.
+     * disponible dans le dossier du projet.
      */
     @FXML
     public void initialize() {
-        Path fichierConfig = Path.of("src-python", "Inputs", "Test1", "config.txt");
-        if (Files.exists(fichierConfig)) {
-            chargerDepuisConfig(fichierConfig);
-        }
+        chargerDepuisConfig(App.CONFIG_TEST);
     }
 
     /**
      * Charge les résultats d'ordonnancement décrits dans un fichier de configuration.
      *
      * @param fichierConfig chemin du fichier {@code config.txt} à lire
-     * @throws IllegalArgumentException si une clé obligatoire est absente ou invalide
      */
     public void chargerDepuisConfig(Path fichierConfig) {
         try {
-            afficherResultats(LecteurCsv.chargerDepuisConfig(fichierConfig));
-        } catch (IOException e) {
-            e.printStackTrace();
+            List<ResultatOrdonnancement> resultats = LecteurCsv.chargerDepuisConfig(fichierConfig, App.RACINE);
+            afficherResultats(resultats);
+            if (resultats.isEmpty()) {
+                ganttContainer.getChildren().setAll(new Label("Aucun résultat : lancer d'abord le script Python"));
+            }
+        } catch (IOException | IllegalArgumentException e) { // IllegalArgument : clé ou nombre invalide
+            ganttContainer.getChildren().setAll(new Label("Lecture impossible : " + e.getMessage()));
         }
     }
 

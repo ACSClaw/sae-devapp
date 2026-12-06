@@ -274,15 +274,11 @@ public class ConfigurationPane extends VBox {
      * Les fichiers de sortie sont toujours placés dans Configuration.DOSSIER_SORTIES.
      */
     private void enregistrer() {
-        //si fichier == null → afficherErreur() [methode en bas du fichier] puis return
         if(fichier == null){
             afficherErreur("Aucune configuration ouverte");
             return;
         }
         Map<String, String> nouvelles = lireFormulaire();
-
-        //pour chaque cle de Configuration.SORTIES, remplacer sa valeur par
-        //DOSSIER_SORTIES + "/" + nom du fichier saisi (Path.of(...).getFileName())
 
         for(String cle : Configuration.SORTIES){
             String saisi = nouvelles.get(cle);
@@ -293,18 +289,20 @@ public class ConfigurationPane extends VBox {
             nouvelles.put(cle, Configuration.DOSSIER_SORTIES + "/" + nom);
         }
 
-        //si la liste n'est pas vide → afficherErreur("Non enregistré :\n" + ...) puis return
-        Configuration.verifier(nouvelles, racine);
-
-        //(en cas d'erreur → afficherErreur("Écriture impossible : " + fichier) puis return)
-        try{
-            Configuration.ecrire(nouvelles, fichier);
-        }catch(Exception e){
-            afficherErreur("Ecriture impoossible : " + fichier);
+        List<String> erreurs = Configuration.verifier(nouvelles, racine);
+        if(!erreurs.isEmpty()){
+            afficherErreur("Non enregistré :\n" + String.join("\n", erreurs));
             return;
         }
-        ouvrir(fichier);
-        setVisible(true);
+
+        try{
+            Configuration.ecrire(nouvelles, fichier);
+        }catch(IOException e){
+            afficherErreur("Écriture impossible : " + fichier);
+            return;
+        }
+        ouvrir(fichier); // recharge le formulaire et efface l'ancienne erreur
+        succes.setVisible(true);
     }
 
     /**

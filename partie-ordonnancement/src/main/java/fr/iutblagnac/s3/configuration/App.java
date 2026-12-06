@@ -1,5 +1,8 @@
 package fr.iutblagnac.s3.configuration;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -9,6 +12,20 @@ import javafx.scene.control.TabPane;
 import javafx.stage.Stage;
 
 public class App extends Application {
+
+    // Dossier partie-ordonnancement, que l'appli soit lancée depuis lui ou depuis la racine du dépôt
+    static final Path RACINE = trouverRacine();
+
+    private static Path trouverRacine() {
+        Path courant = Path.of("").toAbsolutePath();
+        Path sousDossier = courant.resolve("partie-ordonnancement");
+        if (Files.isDirectory(sousDossier)) {
+            return sousDossier;
+        }
+        return courant;
+    }
+
+    static final Path CONFIG_TEST = RACINE.resolve("src-python/Inputs/Test1/config.txt"); // config chargée au démarrage
 
     @Override
     public void start(Stage stage) throws Exception {
@@ -20,7 +37,12 @@ public class App extends Application {
         Tab ongletProcesseur = new Tab("Vue par processeur", vueProcesseur);
         ongletProcesseur.setClosable(false);
 
-        TabPane onglets = new TabPane(ongletProcessus, ongletProcesseur);
+        ConfigurationPane formulaire = new ConfigurationPane(RACINE);
+        formulaire.ouvrir(CONFIG_TEST); // affiche une erreur dans le formulaire si le fichier manque
+        Tab ongletConfig = new Tab("Configuration", formulaire);
+        ongletConfig.setClosable(false);
+
+        TabPane onglets = new TabPane(ongletConfig, ongletProcessus, ongletProcesseur);
         Scene scene = new Scene(onglets, 1050, 620);
         stage.setTitle("Comparaison d'ordonnanceurs");
         stage.setScene(scene);
