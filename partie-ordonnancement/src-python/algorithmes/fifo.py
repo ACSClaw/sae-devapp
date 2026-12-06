@@ -1,3 +1,10 @@
+"""Ordonnancement FIFO avec gestion de la RAM, de l'énergie et des processeurs.
+
+Ce module fournit l'algorithme FIFO utilisé pour produire les résultats globaux,
+détaillés et les métriques d'une simulation.
+"""
+
+
 def ordonnancer_fifo(processus, ressources, energie):
     processeurs = ressources["ids_processeur"]
     ram_totale = int(ressources["ram_totale"])
@@ -5,6 +12,7 @@ def ordonnancer_fifo(processus, ressources, energie):
     if not processeurs or energie_par_processeur <= 0:
         raise ValueError("Les ressources doivent contenir des processeurs et une consommation positive.")
 
+    # Conversion des processus sources en tâches avec état mutable pour la simulation.
     taches = []
     for ordre, source in enumerate(processus):
         tache = {
@@ -27,6 +35,8 @@ def ordonnancer_fifo(processus, ressources, energie):
             raise ValueError(f"Le processus {tache['id']} dépasse la RAM totale disponible.")
         taches.append(tache)
 
+    # Le FIFO privilégie l'arrivée, puis départage les arrivées simultanées
+    # par priorité décroissante et enfin par ordre d'origine.
     taches.sort(key=lambda tache: (tache["arrivee"], -tache["priorite"], tache["ordre"]))
     energie_par_temps = {int(ligne["pas_de_temps"]): float(ligne["energie_disponible"]) for ligne in energie}
     if not taches:
@@ -43,6 +53,7 @@ def ordonnancer_fifo(processus, ressources, energie):
     energie_consommee = 0.0
     temps = 0
 
+    # Chaque itération représente un pas de temps de la simulation.
     while nombre_termine < len(taches):
         if temps in energie_par_temps:
             energie_du_pas = energie_par_temps[temps]
@@ -60,6 +71,7 @@ def ordonnancer_fifo(processus, ressources, energie):
         capacite = max(0, min(int(energie_du_pas // energie_par_processeur), len(processeurs)))
         ram_occupee = sum(tache["ram"] for tache in actifs)
 
+        # Lance les tâches en attente tant que des processeurs et la RAM le permettent.
         while len(actifs) < capacite:
             index = next(
                 (i for i, tache in enumerate(en_attente) if tache["ram"] <= ram_totale - ram_occupee),
@@ -78,6 +90,7 @@ def ordonnancer_fifo(processus, ressources, energie):
             actifs.append(tache)
             ram_occupee += tache["ram"]
 
+        # Seuls les premiers actifs utilisent les processeurs disponibles à ce pas.
         en_execution = actifs[:capacite]
         for tache in actifs[capacite:]:
             if tache["debut_segment"] is not None:
@@ -108,6 +121,7 @@ def ordonnancer_fifo(processus, ressources, energie):
         actifs = [tache for tache in actifs if tache["restant"] > 0]
         temps += 1
 
+    # Construction des données de sortie à partir de l'état final des tâches.
     resultat_global = []
     resultat_detaille = []
     for tache in taches:
@@ -122,6 +136,7 @@ def ordonnancer_fifo(processus, ressources, energie):
         resultat_detaille.extend(tache["segments"])
 
     resultat_detaille.sort(key=lambda segment: (segment["date_debut_execution"], segment["id"]))
+    # Calcul des métriques moyennes et de l'utilisation totale de l'énergie.
     makespan = max(tache["fin"] for tache in taches)
     temps_reponse = sum(tache["debut"] - tache["arrivee"] for tache in taches) / len(taches)
     temps_attente = sum(tache["fin"] - tache["arrivee"] - tache["duree"] for tache in taches) / len(taches)
