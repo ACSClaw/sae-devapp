@@ -1,0 +1,9 @@
+.table-view .column-header .label {
+    -fx-wrap-text: true;
+    -fx-alignment: CENTER;
+    -fx-text-alignment: CENTER;
+}
+
+.table-view .column-header {
+    -fx-pref-height: 45px;
+}
