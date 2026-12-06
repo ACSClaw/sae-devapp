@@ -24,25 +24,6 @@
             <artifactId>javafx-fxml</artifactId>
             <version>21.0.2</version>
         </dependency>
-        <!-- Partie native de JavaFX pour chaque système : le jar marche sur Windows, Linux et Mac Apple Silicon -->
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-graphics</artifactId>
-            <version>21.0.2</version>
-            <classifier>win</classifier>
-        </dependency>
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-graphics</artifactId>
-            <version>21.0.2</version>
-            <classifier>linux</classifier>
-        </dependency>
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-graphics</artifactId>
-            <version>21.0.2</version>
-            <classifier>mac-aarch64</classifier>
-        </dependency>
         <dependency>
             <groupId>com.flexganttfx</groupId>
             <artifactId>view</artifactId>
@@ -104,4 +85,32 @@
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <!-- mvn package -Ptous-os : jar qui marche sur Windows, Linux et Mac Apple Silicon -->
+        <!-- (seulement pour le jar : mvn javafx:run ne supporte qu'un seul système à la fois) -->
+        <profile>
+            <id>tous-os</id>
+            <dependencies>
+                <dependency>
+                    <groupId>org.openjfx</groupId>
+                    <artifactId>javafx-graphics</artifactId>
+                    <version>21.0.2</version>
+                    <classifier>win</classifier>
+                </dependency>
+                <dependency>
+                    <groupId>org.openjfx</groupId>
+                    <artifactId>javafx-graphics</artifactId>
+                    <version>21.0.2</version>
+                    <classifier>linux</classifier>
+                </dependency>
+                <dependency>
+                    <groupId>org.openjfx</groupId>
+                    <artifactId>javafx-graphics</artifactId>
+                    <version>21.0.2</version>
+                    <classifier>mac-aarch64</classifier>
+                </dependency>
+            </dependencies>
+        </profile>
+    </profiles>
 </project>

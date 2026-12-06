@@ -36,7 +36,7 @@
                <children>
                   <VBox prefWidth="100.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                      <children>
-                        <TableView fx:id="tableMetriques" maxHeight="1.7976931348623157E308" minHeight="100.0" stylesheets="@../../../../../java/fr/iutblagnac/s3/configuration/application.css" VBox.vgrow="ALWAYS">
+                        <TableView fx:id="tableMetriques" maxHeight="1.7976931348623157E308" minHeight="100.0" stylesheets="@application.css" VBox.vgrow="ALWAYS">
                           <columns>
                             <TableColumn fx:id="colAlgo" prefWidth="70.0" text="Algorithme" />
                             <TableColumn fx:id="colMakespan" minWidth="62.0" prefWidth="62.0" text="Makespan" />

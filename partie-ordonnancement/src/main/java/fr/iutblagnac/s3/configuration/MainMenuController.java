@@ -38,6 +38,12 @@ public class MainMenuController {
     @FXML
     private BarChart<String, Number> chartEnergie;
 
+    private Runnable apresSimulation = () -> {}; // donné par App pour recharger les Gantt
+
+    public void setApresSimulation(Runnable action) {
+        apresSimulation = action;
+    }
+
     @FXML
     public void initialize() {
         colAlgo.setCellValueFactory(new PropertyValueFactory<>("algo"));
@@ -58,8 +64,10 @@ public class MainMenuController {
     @FXML
     public void lancerSimulation() {
         try {
-            ProcessBuilder pb = new ProcessBuilder("python", "src-python/main.py", "src-python/Inputs/Test1/config.txt");
-            pb.directory(new java.io.File("partie-ordonnancement"));
+            // Sous Windows la commande s'appelle "python", sur Mac et Linux "python3"
+            String python = System.getProperty("os.name").startsWith("Windows") ? "python" : "python3";
+            ProcessBuilder pb = new ProcessBuilder(python, "src-python/main.py", App.CONFIG_TEST.toString());
+            pb.directory(App.RACINE.toFile());
             pb.redirectErrorStream(true);
             Process process = pb.start();
 
@@ -80,18 +88,18 @@ public class MainMenuController {
             chartComparaison.getData().clear();
             chartEnergie.getData().clear();
 
-            chargerMetriquesCsv("partie-ordonnancement/src-python/Outputs/Test1/FIFO_metriques.csv", "FIFO");
-            chargerMetriquesCsv("partie-ordonnancement/src-python/Outputs/Test1/RR_metriques.csv", "Round Robin");
+            chargerMetriquesCsv(App.RACINE.resolve("src-python/Outputs/Test1/FIFO_metriques.csv"), "FIFO");
+            chargerMetriquesCsv(App.RACINE.resolve("src-python/Outputs/Test1/RR_metriques.csv"), "Round Robin");
 
             mettreAJourGraphiques();
+            apresSimulation.run(); // recharge les onglets Gantt
 
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
-    private void chargerMetriquesCsv(String cheminFichier, String nomAlgo) {
-        Path path = Path.of(cheminFichier);
+    private void chargerMetriquesCsv(Path path, String nomAlgo) {
         if (!Files.exists(path)) {
             return;
         }

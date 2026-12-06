@@ -29,9 +29,21 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-        Parent vueMain = new FXMLLoader(App.class.getResource("mainMenu.fxml")).load();
-        Parent vueProcessus = new FXMLLoader(App.class.getResource("gantt-view.fxml")).load();
-        Parent vueProcesseur = new FXMLLoader(App.class.getResource("gantt-processeur-view.fxml")).load();
+        FXMLLoader chargeurMain = new FXMLLoader(App.class.getResource("mainMenu.fxml"));
+        Parent vueMain = chargeurMain.load();
+        FXMLLoader chargeurProcessus = new FXMLLoader(App.class.getResource("gantt-view.fxml"));
+        Parent vueProcessus = chargeurProcessus.load();
+        FXMLLoader chargeurProcesseur = new FXMLLoader(App.class.getResource("gantt-processeur-view.fxml"));
+        Parent vueProcesseur = chargeurProcesseur.load();
+
+        // Après une simulation, les deux Gantt relisent les nouveaux résultats
+        GanttController ganttProcessus = chargeurProcessus.getController();
+        GanttPrecesseur ganttProcesseur = chargeurProcesseur.getController();
+        MainMenuController menu = chargeurMain.getController();
+        menu.setApresSimulation(() -> {
+            ganttProcessus.chargerDepuisConfig(CONFIG_TEST);
+            ganttProcesseur.chargerDepuisConfig(CONFIG_TEST);
+        });
 
         Tab ongletMain = new Tab("Onglet principal", vueMain);
         ongletMain.setClosable(false);
