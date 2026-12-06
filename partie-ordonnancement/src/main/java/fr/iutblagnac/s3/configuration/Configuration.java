@@ -22,7 +22,7 @@ public class Configuration {
             "fichier_sortie_global", "fichier_sortie_detaille", "fichier_sortie_metriques");
     public static final String POLITIQUES = "politiques_a_exec";
     public static final String QUANTUM = "quantum";
-    public static final String DOSSIER_SORTIES = "Outputs"; // relatif à Partie-Python
+    public static final String DOSSIER_SORTIES = "src-python/Outputs"; // relatif à App.RACINE
 
     /**
      * Lit un config.txt de la même façon que lire_config côté Python.

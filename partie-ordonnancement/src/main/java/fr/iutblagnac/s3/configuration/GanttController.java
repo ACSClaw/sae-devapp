@@ -12,13 +12,13 @@ import javafx.application.Platform;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.TreeTableColumn;
 import javafx.scene.control.TreeTableView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.time.format.DateTimeFormatter;
@@ -39,10 +39,7 @@ public class GanttController {
 
     @FXML
     public void initialize() {
-        Path fichierConfig = Path.of("src-python", "Inputs", "Test1", "config.txt");
-        if (Files.exists(fichierConfig)) {
-            chargerDepuisConfig(fichierConfig);
-        }
+        chargerDepuisConfig(App.CONFIG_TEST);
     }
 
     /**
@@ -50,10 +47,13 @@ public class GanttController {
      */
     public void chargerDepuisConfig(Path fichierConfig) {
         try {
-            List<ResultatOrdonnancement> resultats = LecteurCsv.chargerDepuisConfig(fichierConfig);
+            List<ResultatOrdonnancement> resultats = LecteurCsv.chargerDepuisConfig(fichierConfig, App.RACINE);
             afficherResultats(resultats);
-        } catch (IOException e) {
-            e.printStackTrace();
+            if (resultats.isEmpty()) {
+                ganttContainer.getChildren().setAll(new Label("Aucun résultat : lancer d'abord le script Python"));
+            }
+        } catch (IOException | IllegalArgumentException e) { // IllegalArgument : clé ou nombre invalide
+            ganttContainer.getChildren().setAll(new Label("Lecture impossible : " + e.getMessage()));
         }
     }
 

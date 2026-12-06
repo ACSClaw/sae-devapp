@@ -1,6 +1,5 @@
 __pycache__
 .DS_Store
-target/
 composer.json
 composer.phar
 composer.lock

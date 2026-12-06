@@ -12,12 +12,13 @@ public class LecteurCsv {
 
     /**
      * Lit config.txt et charge les CSV de chaque politique listée dans politiques_a_exec.
+     * Les chemins du fichier sont relatifs à racine (dossier partie-ordonnancement).
      */
-    public static List<ResultatOrdonnancement> chargerDepuisConfig(Path fichierConfig) throws IOException {
+    public static List<ResultatOrdonnancement> chargerDepuisConfig(Path fichierConfig, Path racine) throws IOException {
         Map<String, String> config = lireConfig(fichierConfig);
 
-        Path baseGlobal = Path.of(exigerCle(config, "fichier_sortie_global"));
-        Path baseDetaille = Path.of(exigerCle(config, "fichier_sortie_detaille"));
+        Path baseGlobal = racine.resolve(exigerCle(config, "fichier_sortie_global"));
+        Path baseDetaille = racine.resolve(exigerCle(config, "fichier_sortie_detaille"));
         String politiquesStr = exigerCle(config, "politiques_a_exec");
         String quantum = config.getOrDefault("quantum", "").trim();
 
