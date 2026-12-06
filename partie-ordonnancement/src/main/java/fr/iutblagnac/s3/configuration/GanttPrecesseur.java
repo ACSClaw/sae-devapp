@@ -30,17 +30,40 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+/**
+ * Contrôleur JavaFX affichant les résultats d'ordonnancement sous forme de
+ * diagrammes de Gantt organisés par processeur.
+ *
+ * <p>Chaque ligne représente un processeur. Les tranches d'exécution sont
+ * regroupées par algorithme puis affichées sur les lignes correspondantes.
+ * Le contrôleur permet aussi de masquer dynamiquement certains processeurs.</p>
+ */
 public class GanttPrecesseur {
 
+    /** Conteneur JavaFX contenant les cases à cocher de filtrage. */
     @FXML private HBox barreFiltre;
+
+    /** Conteneur JavaFX dans lequel les diagrammes de Gantt sont ajoutés. */
     @FXML private StackPane ganttContainer;
 
+    /**
+     * Ligne du tableau associée à un processeur dans un diagramme de Gantt.
+     */
     static class Ligne extends Row<Ligne, Ligne, MutableActivityBase<String>> {
+        /**
+         * Crée une ligne portant le nom du processeur.
+         *
+         * @param nom nom du processeur
+         */
         public Ligne(String nom) {
             super(nom);
         }
     }
 
+    /**
+     * Initialise la vue JavaFX et charge la configuration d'exemple si elle est
+     * disponible depuis le répertoire de lancement.
+     */
     @FXML
     public void initialize() {
         Path fichierConfig = Path.of("src-python", "Inputs", "Test1", "config.txt");
@@ -49,6 +72,12 @@ public class GanttPrecesseur {
         }
     }
 
+    /**
+     * Charge les résultats d'ordonnancement décrits dans un fichier de configuration.
+     *
+     * @param fichierConfig chemin du fichier {@code config.txt} à lire
+     * @throws IllegalArgumentException si une clé obligatoire est absente ou invalide
+     */
     public void chargerDepuisConfig(Path fichierConfig) {
         try {
             afficherResultats(LecteurCsv.chargerDepuisConfig(fichierConfig));
@@ -57,6 +86,11 @@ public class GanttPrecesseur {
         }
     }
 
+    /**
+     * Construit et affiche un diagramme de Gantt pour chaque résultat fourni.
+     *
+     * @param resultats résultats des algorithmes à représenter par processeur
+     */
     public void afficherResultats(List<ResultatOrdonnancement> resultats) {
         ganttContainer.getChildren().clear();
         barreFiltre.getChildren().removeIf(node -> node instanceof CheckBox);
@@ -98,6 +132,7 @@ public class GanttPrecesseur {
 
         ganttContainer.getChildren().add(conteneur);
 
+        // Les cases à cocher permettent d'afficher ou de masquer chaque processeur.
         Set<String> visibles = new HashSet<>(nomsProcesseurs);
         for (String processeur : nomsProcesseurs) {
             CheckBox cb = new CheckBox(processeur);
@@ -120,6 +155,14 @@ public class GanttPrecesseur {
                 .showRange(Instant.EPOCH, Instant.EPOCH.plusMillis(borneFin)));
     }
 
+    /**
+     * Construit le diagramme d'un algorithme en regroupant ses tranches
+     * d'exécution sur les lignes des processeurs concernés.
+     *
+     * @param res résultat de l'algorithme à représenter
+     * @param registreLignes association entre les noms de processeurs et leurs lignes
+     * @return diagramme construit pour cet algorithme
+     */
     private GanttChart<Ligne> construireGantt(ResultatOrdonnancement res,
                                                Map<String, Ligne> registreLignes) {
         GanttChart<Ligne> chart = initialiserGantt(res.getNomAlgo());
@@ -154,6 +197,12 @@ public class GanttPrecesseur {
         return chart;
     }
 
+    /**
+     * Initialise un diagramme avec son titre, sa couche d'exécution et son tableau.
+     *
+     * @param nomAlgo nom affiché dans l'en-tête du diagramme
+     * @return diagramme initialisé, prêt à recevoir les lignes et les activités
+     */
     private GanttChart<Ligne> initialiserGantt(String nomAlgo) {
         Ligne racine = new Ligne(nomAlgo);
         racine.setExpanded(true);
@@ -179,6 +228,13 @@ public class GanttPrecesseur {
         return chart;
     }
 
+    /**
+     * Met à jour les lignes affichées dans un diagramme selon le filtre actif.
+     *
+     * @param chart diagramme dont les lignes doivent être filtrées
+     * @param toutesLesLignes ensemble des lignes disponibles dans le diagramme
+     * @param visibles noms des processeurs actuellement sélectionnés
+     */
     private void filtrerLignes(GanttChart<Ligne> chart,
                                Map<String, Ligne> toutesLesLignes,
                                Set<String> visibles) {
