@@ -1,5 +1,5 @@
 <?php
-require_once 'verif.php';
+session_start();
 require_once 'connect.inc.php';
 require_once 'fonctions_auth.php';
 
