@@ -22,6 +22,7 @@ $altText = 'The Star Land Company';
     <meta name="theme-color" content="#222222">
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?> — The Star Land Company</title>
     <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/header.js" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -48,18 +49,47 @@ $altText = 'The Star Land Company';
                 </form>
                 <div class="utility-links">
                     <a class="utility-icon help-icon" href="index.php#contact" aria-label="Aide">?</a>
-                    <!-- @author ACSClaw : affichage conditionnel connecté / visiteur. -->
-                    <?php
-                        if($estConnecte){
-                            // Utilisateur connecté : prénom échappé (htmlspecialchars) + lien de déconnexion.
-                            echo "Bonjour ".htmlspecialchars($_SESSION['prenom']);
-                            echo "<a href=\"deconnexion.php\">Déconnexion</a>";
-                        }else{
-                            // Visiteur non connecté : icône renvoyant vers la page de connexion.
-                            echo "<a class=\"utility-icon user-icon\" href=\"connexion.php\" aria-label=\"Connexion\"></a>";
-                        }
+                    <div class="user-menu">
+                        <button
+                            type="button"
+                            class="user-menu-trigger"
+                            id="userMenuBtn"
+                            aria-expanded="false"
+                            aria-haspopup="true"
+                            aria-controls="userDropdown"
+                            aria-label="<?= $estConnecte ? 'Menu du compte' : 'Connexion et inscription' ?>"
+                        >
+                            <span class="utility-icon user-icon" aria-hidden="true"></span>
+                            <?php if ($estConnecte): ?>
+                                <span class="user-status-dot" title="Connecté"></span>
+                            <?php endif; ?>
+                        </button>
 
-                    ?>
+                        <div class="user-dropdown" id="userDropdown" role="menu" hidden>
+                            <?php if ($estConnecte): ?>
+                                <div class="user-dropdown-header">
+                                    <span class="user-greeting">Bonjour,</span>
+                                    <strong><?= htmlspecialchars($_SESSION['prenom'] ?? 'Explorateur', ENT_QUOTES, 'UTF-8') ?></strong>
+                                </div>
+
+                                <a href="compte.php" role="menuitem">Paramètres du compte</a>
+                                <a href="commandes.php" role="menuitem">Mes commandes</a>
+                                <a href="mes-parcelles.php" role="menuitem">Mes parcelles</a>
+                                <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
+                                    <hr class="dropdown-divider">
+                                    <a href="admin/index.php" role="menuitem">Espace Admin</a>
+                                <?php endif; ?>
+
+                                <hr class="dropdown-divider">
+                                <a href="deconnexion.php" class="dropdown-logout" role="menuitem">Déconnexion</a>
+                            <?php else: ?>
+                                <div class="user-dropdown-guest">
+                                    <a href="connexion.php" class="dropdown-btn-primary" role="menuitem">Se connecter</a>
+                                    <a href="inscription.php" class="dropdown-btn-secondary" role="menuitem">Créer un compte</a>
+                                </div>
+                            <?php endif; ?>
+                        </div>
+                    </div>
                     <a class="utility-icon cart-icon" href="panier.php" aria-label="Panier"><span class="cart-count">0</span></a>
                 </div>
             </div>
