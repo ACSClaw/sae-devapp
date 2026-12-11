@@ -1,6 +1,14 @@
 <?php
+/*
+ * Page du formulaire d'inscription.
+ *   - @author ACSClaw      : structure HTML de la page
+ *   - @author hexootik     : session, formulaire et affichage des erreurs
+ *   - @author oumarali-afk : champs du formulaire d'origine
+ */
+// Page du formulaire d'inscription (l'enregistrement est fait par traitement_inscription.php).
 session_start();
 
+// Variables utilisées par le HTML (titre, logo, texte alternatif).
 $pageTitle = 'Inscription';
 $imagePath = 'assets/images/v1.webp';
 $altText   = 'The Star Land Company';
@@ -23,8 +31,11 @@ $altText   = 'The Star Land Company';
         <div class="signup-fields">
             <p class="auth-subtitle">Entrez vos informations de connexion.</p>
             <?php if (!empty($_GET['msgErreur'])): ?>
+                <!-- Message d'erreur renvoyé par traitement_inscription.php ; htmlspecialchars évite une injection HTML. -->
                 <p class="error"><?= htmlspecialchars($_GET['msgErreur'], ENT_QUOTES, 'UTF-8') ?></p>
             <?php endif; ?>
+            <!-- @author hexootik : formulaire d'inscription. -->
+            <!-- Les données partent en POST vers le script de traitement (validation + insertion en base). -->
             <form action="traitement_inscription.php" method="post">
                 <label for="nom">Nom :</label>
                 <input type="text" id="nom" name="nom" required>

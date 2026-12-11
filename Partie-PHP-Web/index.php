@@ -1,15 +1,23 @@
 <?php
+/*
+ * Page d'accueil du site.
+ * @author ACSClaw
+ *
+ * Elle affiche une bannière, les univers de la boutique et une sélection de produits.
+ * Les notes et le nombre d'avis sont générés avec FakerPHP : ce sont des données
+ * de démonstration, pas des données lues dans la base.
+ */
 use Faker\Factory;
 
-require __DIR__ . '/vendor/autoload.php';
+require __DIR__ . '/vendor/autoload.php'; // charge les dépendances Composer (dont FakerPHP)
 $pageTitle = 'Accueil';
 $activePage = 'home';
-require __DIR__ . '/includes/header.php';
+require __DIR__ . '/includes/header.php'; // header commun (session, navigation, panier)
 
-$faker = Factory::create('fr_FR');
-$faker->seed(2026); // mêmes notes à chaque rechargement
+$faker = Factory::create('fr_FR'); // générateur de fausses données en français
+$faker->seed(2026); // fixe la graine : mêmes notes et avis à chaque rechargement
 
-// [nom, catégorie, image, fond clair ?, prix, badge]
+// Catalogue de démonstration : [nom, catégorie, image, fond clair ?, prix, badge].
 $catalogue = [
     ['Casque Horizon', 'Exploration · Équipement', 'casque.jpg', true, 249, 'Nouveauté'],
     ['Combinaison Nova', 'Astronautes · Combinaison', 'combinaison.jpg', true, 890, null],
@@ -19,6 +27,7 @@ $catalogue = [
     ['Casque Apogée', 'Exploration · Équipement', 'casque.jpg', true, 329, '-20 %'],
 ];
 
+// Transforme chaque ligne du catalogue en tableau associatif utilisé par l'affichage.
 foreach ($catalogue as [$nom, $categorie, $image, $clair, $prix, $badge]) {
     $articles[] = [
         'nom' => $nom,
@@ -26,19 +35,27 @@ foreach ($catalogue as [$nom, $categorie, $image, $clair, $prix, $badge]) {
         'image' => $image,
         'clair' => $clair,
         'prix' => $prix,
-        'promo' => $badge === '-20 %',
+        'promo' => $badge === '-20 %', // le badge "-20 %" déclenche le calcul du prix remisé
         'badge' => $badge,
-        'note' => $faker->randomFloat(1, 3.8, 5),
-        'avis' => $faker->numberBetween(3, 120),
+        'note' => $faker->randomFloat(1, 3.8, 5), // note fictive entre 3,8 et 5
+        'avis' => $faker->numberBetween(3, 120), // nombre d'avis fictif
     ];
 }
 
+/**
+ * Formate un prix à la française : 1 234,50 €.
+ *
+ * @param float $p Prix à formater
+ * @return string Prix suivi du symbole €
+ * @author ACSClaw
+ */
 function prix(float $p): string
 {
+    // number_format(nombre, décimales, séparateur décimal, séparateur des milliers)
     return number_format($p, 2, ',', ' ') . ' €';
 }
 ?>
-<!-- Bannière -->
+<!-- Bannière : accroche commerciale + image de Mars. -->
 <section class="home-hero">
     <div class="hero-copy">
         <span class="eyebrow">Nouvelle collection 2026</span>
@@ -52,7 +69,7 @@ function prix(float $p): string
     <img class="hero-planet" src="assets/images/Mars.jpg" alt="">
 </section>
 
-<!-- Réassurance -->
+<!-- Réassurance : livraison, paiement, retours et service client. -->
 <section class="reassurance">
     <div><b>Livraison offerte</b><span>dès 150 € d’achat</span></div>
     <div><b>Paiement sécurisé</b><span>CB, PayPal, virement</span></div>
@@ -60,7 +77,7 @@ function prix(float $p): string
     <div><b>Service client</b><span>du lundi au samedi</span></div>
 </section>
 
-<!-- Univers -->
+<!-- Univers : trois cartes qui renvoient vers les catégories. -->
 <section class="section-wrap home-section">
     <div class="section-heading"><div><span class="eyebrow">Parcourir</span><h2>Nos univers</h2></div><a class="text-link" href="categories.php">Tout voir <span>↗</span></a></div>
     <div class="universe-grid">
@@ -70,11 +87,11 @@ function prix(float $p): string
     </div>
 </section>
 
-<!-- Sélection de produits -->
+<!-- Sélection de produits : boucle sur les articles du catalogue. -->
 <section class="section-wrap home-section">
     <div class="section-heading"><div><span class="eyebrow">Notre sélection</span><h2>Les essentiels du voyage</h2></div><a class="text-link" href="categories.php">Tout voir <span>↗</span></a></div>
     <div class="product-grid">
-        <?php foreach ($articles as $a): ?>
+        <?php foreach ($articles as $a): // une carte produit par article ?>
             <a class="product-card" href="produit.php">
                 <div class="product-art<?= $a['clair'] ? ' is-light' : '' ?>">
                     <?php if ($a['badge']): ?><span class="product-badge<?= $a['promo'] ? ' is-promo' : '' ?>"><?= $a['badge'] ?></span><?php endif; ?>
@@ -82,14 +99,16 @@ function prix(float $p): string
                 </div>
                 <span class="product-category"><?= $a['categorie'] ?></span>
                 <h3><?= $a['nom'] ?></h3>
+                <!-- Note affichée en étoiles (arrondi) + note chiffrée + nombre d'avis. -->
                 <span class="card-rating"><span class="stars"><?= str_repeat('★', round($a['note'])) ?></span> <?= number_format($a['note'], 1, ',') ?> · <?= $a['avis'] ?> avis</span>
+                <!-- Si promo : prix réduit de 20 % et ancien prix barré. -->
                 <span class="product-price"><?= prix($a['promo'] ? $a['prix'] * 0.8 : $a['prix']) ?><?php if ($a['promo']): ?> <s class="old-price"><?= prix($a['prix']) ?></s><?php endif; ?></span>
             </a>
         <?php endforeach; ?>
     </div>
 </section>
 
-<!-- Bandeau -->
+<!-- Bandeau : mise en avant des parcelles lunaires. -->
 <section class="section-wrap home-banner">
     <div>
         <span class="eyebrow">Édition limitée</span>

@@ -1,4 +1,14 @@
 <?php
+/*
+ * Header commun à toutes les pages.
+ *   - @author ACSClaw      : structure du header, bloc connexion / déconnexion
+ *   - @author oumarali-afk : navigation et formulaire de recherche d'origine
+ */
+// Header commun : on démarre la session pour savoir si un utilisateur est connecté.
+session_start();
+// Booléen réutilisé plus bas pour afficher soit « Bonjour ... », soit l'icône de connexion.
+$estConnecte = isset($_SESSION['idUtilisateur']);
+// Valeurs par défaut si la page appelante n'a pas défini de titre / d'onglet actif.
 $pageTitle = $pageTitle ?? 'The Star Land Company';
 $activePage = $activePage ?? '';
 $imagePath ='assets/images/v1.webp';
@@ -38,7 +48,18 @@ $altText = 'The Star Land Company';
                 </form>
                 <div class="utility-links">
                     <a class="utility-icon help-icon" href="index.php#contact" aria-label="Aide">?</a>
-                    <a class="utility-icon user-icon" href="connexion.php" aria-label="Connexion"></a>
+                    <!-- @author ACSClaw : affichage conditionnel connecté / visiteur. -->
+                    <?php
+                        if($estConnecte){
+                            // Utilisateur connecté : prénom échappé (htmlspecialchars) + lien de déconnexion.
+                            echo "Bonjour ".htmlspecialchars($_SESSION['prenom']);
+                            echo "<a href=\"deconnexion.php\">Déconnexion</a>";
+                        }else{
+                            // Visiteur non connecté : icône renvoyant vers la page de connexion.
+                            echo "<a class=\"utility-icon user-icon\" href=\"connexion.php\" aria-label=\"Connexion\"></a>";
+                        }
+
+                    ?>
                     <a class="utility-icon cart-icon" href="panier.php" aria-label="Panier"><span class="cart-count">0</span></a>
                 </div>
             </div>

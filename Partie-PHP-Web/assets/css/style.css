@@ -1447,3 +1447,25 @@ main {
     grid-template-columns: 1fr;
   }
 }
+
+.error {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 5px;
+  background: rgba(196, 25, 75, .15);
+  color: #ff8fa8;
+  font-size: 13px;
+}
+
+.auth-card .remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.auth-card .remember input {
+  width: auto; /* annule le width: 100% des autres champs */
+  margin: 0;
+}
+

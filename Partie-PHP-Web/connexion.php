@@ -1,6 +1,21 @@
 <?php
-session_start();
-$pageTitle = 'Connexion';
+/*
+ * Page de connexion.
+ *
+ * Répartition des auteurs (d'après git blame) :
+ *   - @author hexootik      : ouverture de session, formulaire, affichage des erreurs
+ *   - @author ACSClaw       : structure HTML de la page, bouton, liens, mémorisation de l'e-mail
+ *   - @author oumarali-afk  : champs e-mail / mot de passe d'origine
+ */
+// Page de connexion : on ouvre la session pour savoir si l'utilisateur est déjà connecté.
+session_start(); // @author hexootik
+// Si l'utilisateur est déjà connecté, on n'affiche pas le formulaire : retour à l'accueil.
+// @author ACSClaw : redirection + lecture du cookie « se souvenir ».
+if(isset($_SESSION['idUtilisateur'])){header("Location: index.php"); exit();}
+// Récupère l'e-mail mémorisé dans le cookie ; chaîne vide si le cookie n'existe pas.
+$emailMemorise = $_COOKIE['email_memorise'] ?? '';
+// Variables utilisées plus bas dans le HTML (titre, logo, texte alternatif).
+$pageTitle = 'Connexion'; // @author hexootik
 $imagePath = 'assets/images/v1.webp';
 $altText   = 'The Star Land Company';
 ?>
@@ -21,16 +36,24 @@ $altText   = 'The Star Land Company';
     <section class="auth-card">
         <h1>Connexion</h1>
         <p class="auth-subtitle">Entrez vos informations de connexion.</p>
+        <!-- @author hexootik : affichage du message d'erreur + formulaire de connexion. -->
         <?php if (!empty($_GET['msgErreur'])): ?>
+            <!-- Message d'erreur renvoyé par traitementconnexion.php ; htmlspecialchars évite une injection HTML. -->
             <p class="error"><?= htmlspecialchars($_GET['msgErreur'], ENT_QUOTES, 'UTF-8') ?></p>
         <?php endif; ?>
         <form action="traitementconnexion.php" method="post">
             <label for="email">E-mail :</label>
-            <input type="email" id="email" name="email" required>
+            <!-- Le champ est pré-rempli si un e-mail a été mémorisé lors d'une connexion précédente. -->
+            <input type="email" id="email" name="email" required value="<?= htmlspecialchars($emailMemorise) ?>">
             <br>
             <label for="password">Mot de passe :</label>
             <input type="password" id="password" name="password" required>
             <br>
+            <label class="remember" for="seSouvenir">
+                <!-- Case cochée automatiquement si un e-mail est déjà mémorisé. -->
+                <input type="checkbox" id="seSouvenir" name="seSouvenir" <?= $emailMemorise !== '' ? 'checked' : '' ?>>
+                Se souvenir de mon e-mail
+            </label>
             <button type="submit">Envoyer</button>
             <br>
         </form>
