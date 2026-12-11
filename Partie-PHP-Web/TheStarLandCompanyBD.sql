@@ -208,3 +208,84 @@ CREATE TABLE Certificats (
     CONSTRAINT fk_certificat_ligne FOREIGN KEY (idCommande, idProduit) REFERENCES LigneCommande(idCommande, idProduit)
     ON DELETE CASCADE ON UPDATE CASCADE
 );
+
+
+-- Décrémente le stock et met à jour la disponibilité après l'ajout d'une ligne de commande
+CREATE TRIGGER t_a_i_LigneCommande
+AFTER INSERT ON LigneCommande
+FOR EACH ROW
+BEGIN
+    DECLARE v_stock_actuel INT;
+    DECLARE v_nouveau_stock INT;
+
+    -- Récupère le stock actuel du produit commandé
+    SELECT stock INTO v_stock_actuel
+    FROM Produits
+    WHERE idProduit = NEW.idProduit;
+
+    -- Bloque l'insertion si le stock est insuffisant
+    IF v_stock_actuel < NEW.nbProduit THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Erreur : stock insuffisant pour ce produit.';
+    END IF;
+
+    -- Calcule et applique le nouveau stock (passe en indisponible s'il atteint 0)
+    SET v_nouveau_stock = v_stock_actuel - NEW.nbProduit;
+
+    IF v_nouveau_stock = 0 THEN
+        UPDATE Produits
+        SET stock = 0, estDispo = 0
+        WHERE idProduit = NEW.idProduit;
+    ELSE
+        UPDATE Produits
+        SET stock = v_nouveau_stock
+        WHERE idProduit = NEW.idProduit;
+    END IF;
+END;/
+
+
+-- Donne les points de fidélité du client lorsqu'une commande est validée
+CREATE TRIGGER t_a_u_Commandes
+AFTER UPDATE ON Commandes
+FOR EACH ROW
+BEGIN
+    DECLARE v_points_gagnes INT;
+
+    -- Vérifie que la commande vient tout juste de passer au statut 'Validé'
+    IF OLD.statutCommande <> 'Validé' AND NEW.statutCommande = 'Validé' THEN
+        
+        -- 1 point par tranche complète de 10 €
+        SET v_points_gagnes = NEW.totalCommande DIV 10;
+
+        -- Ajoute les points au compte de l'utilisateur
+        IF v_points_gagnes > 0 THEN
+            UPDATE Utilisateurs
+            SET pointFidelite = pointFidelite + v_points_gagnes
+            WHERE idUtilisateur = NEW.idUtilisateur;
+        END IF;
+
+    END IF;
+END;/
+
+
+
+-- 1. Créer une commande pour l'utilisateur 1
+INSERT INTO Commandes (dateCommande, statutCommande, totalCommande, adresseLivraison, fraisLivraison, idUtilisateur)
+VALUES (NOW(), 'En attente', 110.00, '12 rue des Étoiles, 31000 Toulouse', 5.00, 1);
+
+-- Stocker l'ID de la commande créée dans une variable SQL
+SET @id_nouvelle_commande = LAST_INSERT_ID();
+
+-- 2. Insérer une ligne de commande (déclenche t_a_i_LigneCommande)
+INSERT INTO LigneCommande (idCommande, idProduit, prixUnitaireAchat, nbProduit)
+VALUES (@id_nouvelle_commande, 1, 55.00, 2);
+
+SELECT idProduit, stock, estDispo FROM Produits WHERE idProduit = 1;
+SELECT idCommande, totalCommande, statutCommande FROM Commandes WHERE idCommande = @id_nouvelle_commande;
+
+-- 3. Valider la commande (déclenche t_a_u_Commandes)
+UPDATE Commandes
+SET statutCommande = 'Validé'
+WHERE idCommande = @id_nouvelle_commande;
+
+SELECT idUtilisateur, pointFidelite FROM Utilisateurs WHERE idUtilisateur = 1;
