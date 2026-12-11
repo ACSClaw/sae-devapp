@@ -1469,3 +1469,136 @@ main {
   margin: 0;
 }
 
+/* Conteneur du menu utilisateur */
+.user-menu {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Bouton qui entoure ton icône existante */
+.user-menu-trigger {
+    position: relative;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Pastille verte "connecté" */
+.user-status-dot {
+    position: absolute;
+    bottom: 0;
+    right: -2px;
+    width: 9px;
+    height: 9px;
+    background-color: #22c55e;
+    border: 2px solid #222222;
+    border-radius: 50%;
+}
+
+/* Menu déroulant */
+.user-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    min-width: 220px;
+    background-color: #2b2b2b;
+    border: 1px solid #3f3f3f;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    padding: 8px 0;
+    z-index: 1000;
+}
+
+.user-dropdown[hidden] {
+    display: none;
+}
+
+/* Petite flèche en haut du menu */
+.user-dropdown::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    right: 12px;
+    width: 10px;
+    height: 10px;
+    background-color: #2b2b2b;
+    border-top: 1px solid #3f3f3f;
+    border-left: 1px solid #3f3f3f;
+    transform: rotate(45deg);
+}
+
+.user-dropdown-header {
+    padding: 10px 16px;
+    border-bottom: 1px solid #3f3f3f;
+    margin-bottom: 6px;
+    display: flex;
+    flex-direction: column;
+    color: #ffffff;
+    font-size: 0.95rem;
+}
+
+.user-greeting {
+    font-size: 0.78rem;
+    color: #a3a3a3;
+}
+
+.user-dropdown a {
+    display: block;
+    padding: 9px 16px;
+    color: #e5e5e5;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.user-dropdown a:hover {
+    background-color: #3a3a3a;
+    color: #ffffff;
+}
+
+.dropdown-divider {
+    border: none;
+    border-top: 1px solid #3f3f3f;
+    margin: 6px 0;
+}
+
+.user-dropdown a.dropdown-logout {
+    color: #f87171;
+}
+
+.user-dropdown a.dropdown-logout:hover {
+    background-color: rgba(248, 113, 113, 0.12);
+    color: #fca5a5;
+}
+
+/* Boutons pour visiteur non connecté */
+.user-dropdown-guest {
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.user-dropdown a.dropdown-btn-primary {
+    background-color: #4c1d95;
+    color: #ffffff;
+    text-align: center;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.user-dropdown a.dropdown-btn-primary:hover {
+    background-color: #5b21b6;
+}
+
+.user-dropdown a.dropdown-btn-secondary {
+    border: 1px solid #525252;
+    color: #e5e5e5;
+    text-align: center;
+    border-radius: 6px;
+}
