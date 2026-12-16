@@ -46,7 +46,7 @@ Ce dépôt regroupe l'ensemble du code source, de la documentation de conception
 | Jeudi 17/12/2026 | Sem 51 | Sprint 3 | 09h30 – 12h30 |
 | Vendredi 18/12/2026 | Sem 51 | Sprint 3 | 08h00 – 12h30 |
 
-L'oral de PHP du vendredi ayant été fait la semaine d'avant, la matinée se fait en télétravail.
+L'oral de PHP du vendredi 18/12 ayant été fait le vendredi 11/12, MM. Hanine nous a autorisés à télétravailler.
 
 ---
 
@@ -97,32 +97,34 @@ L'oral de PHP du vendredi ayant été fait la semaine d'avant, la matinée se fa
 
 ## Documentation & Livrables
 
+Prendre en compte que les rendus de PHP se font le mercredi, cela a été dit par MM. Hanine.
+
 | Sem/Date(précise) | Nom | Lien | Retour Prof |
 |---|---|---|---|
 | Sem 47| CR Réunion || |
 | Sem 47 | ODJ Réunion || |
-| Sem 47| Backlog Produit en PDF |[Backlog Produit](Document/Parti-GPO/Backlogs_produit_PlantUs.pdf) | |
+| Sem 47| Backlog Produit en PDF |[Backlog Produit](Document/Parti-GPO/US) | |
 | Sem 48 | ODJ Réunion || |
 | Sem 48| CR Réunion | | |
 | Sem 48 | Sprint Review (Sprint 1) | | |
 | 29/11/2026 | Conception BD | | | 
-| Sem 48| Diagramme de classe |[Diagramme de classe]() | |
+| Sem 48| Diagramme de classe |[Diagramme de classe](Document/Parti-BD/Diagramme-des-classes-G2A8.drawio.png) | |
 | Sem 48 | Schéma relationnelle BD |[Schéma relationnelle](Document/Parti-BD/schema-relationnel-G2A8.png) | |
-| Sem 48| Dico des données |[Dictionnaire des données](Document/Parti-BD/bd.md) | |
-| 29/11/2026 | Charte graphique Web + Schéma d'enchainement des pages |[SEP + Charte graphique]() | |
+| Sem 48| Dico des données |[Dictionnaire des données](Document/Parti-BD/bd.md#3-dictionnaire-de-donnees-complet) | |
+| 29/11/2026 | Charte graphique Web + Schéma d'enchainement des pages |[SEP + Charte graphique](Document/Parti-PHP/SEP%20SAE.svg)| |
 | Sem 49 | CR Réunion | | |
 | Sem 49| ODJ Réunion | | |
 | Sem 49 | Eval Github Sprint 1 | | |
-| 6/12/26 | Script création BD | | |
-| 6/12/26| Trace d'éxécution | | |
-| Sem 49 | Insert demandé | | |
-| Sem 49| Select sur table demandé | | |
+| 6/12/26 | Script création BD |[Script de création de bd](Document/Parti-BD/Compte_Rendu_Sem_49_BD_G2A8.md#script-de-creation-de-la-base-de-donnees)| |
+| 6/12/26| Trace d'éxécution ||Li| |
+| Sem 49 | Insert demandé |[Script d'insertion de la bd](Document/Parti-BD/Compte_Rendu_Sem_49_BD_G2A8.md#script-dinsertion)| |
+| Sem 49| Select sur table demandé |[Select et trace d'éxécution](Document/Parti-BD/Compte_Rendu_Sem_49_BD_G2A8.md#4-sélection-des-données)| |
 | 6/12/26| Code et trace php | | |
 | Sem 50| CR Réunion | | |
 | Sem 50| ODJ Réunion | | |
 | Sem 50| Sprint Review (Sprint 2)| | |
-| 13/12/26| Code et test procédure stocké et trigger | | |
-| Sem 50| Oral grp/indiv sur code SQL | | |
+| 13/12/26| Code et test procédure stocké et trigger |[Script trigger + procédure](Document/Parti-BD/Compte_Rendu_Sem_50_BD_G2A8.md)| |
+| Sem 50| Oral grp/indiv sur code SQL |Annulée,Arret maladie de MM. NONNE | |
 | 13/12/26 | Code et trace avec php | | |
 | Sem 51| CR Réunion | | |
 | Sem 51| ODJ Réunion | | |
@@ -145,9 +147,19 @@ L'oral de PHP du vendredi ayant été fait la semaine d'avant, la matinée se fa
 
 ### Sprint 1 *(Sem 47-48)*
 * **Retours d'évaluation :** 
+* Sprint1        (rappel) 2        2        0        0        0        0.8        EP        "US:  J'ai trouvé votre backlog produit en MD ok. Mais des issues US doivent être créées, un label US ne suffit pas, de plus des tâches (sous issues) doivent être rattachées à ces US. A revoir. De même je dois avoir uniquement les issues US dans le backlog sur le board du projet.
+  TASK : Vos tâches doivent être rattachées à des US, j'ai juste une seule tâche close alors que le sprint 1 est terminé. Pas de tâches assignées, pas de milestone ...
+  TESTS : Pas de cahier de recette, pas de tâches de tests !
+  DOC : Pas de documentation au moins intialisée ...
+  RELEASE : Pas de release sprint 1... qu'allez vous présenter au client ? Revoir la méthode Agile non comprise. README / Le readme est très incomplet (cf. SAE S2) : il manque contexte, liens vers les backlogs, doc, tests, ... Je ne dois pas aller dans l'arborescence !"
 
 ### Sprint 2 *(Sem 49-50)*
 * **Retours d'évaluation :** 
+* Sprint2        2        2        1        0        2        1.4        EP        "US: Même remarques pour vos US que sprint 1 ... pas de prise en compte des retours c'est dommage. J'ai une seule US close bien rédigée.
+  TASK :  mêmes remarques. Le board du projet est au point mort depuis début novembre ... on ne sait pas sur quoi vous travaillez, ni où en est le projet !
+  TESTS : Le lien ne marche pas. Je n'ai pas de label test sur les tâches, très peu de US avec des critères.
+  DOC : Les liens vers les docs ne marchent pas
+  RELEASE : Pas de release Sprint 1, pas d'info sur date release sprint 2. Readme complet."
 
 ### Sprint 3 — Final *(Sem 51 - Sem 1)*
 * **Retours d'évaluation :** 

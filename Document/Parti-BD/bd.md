@@ -31,7 +31,7 @@
 
 ---
 
-## 3. Dictionnaire de données complet
+## 3. Dictionnaire de donnees complet
 
 | Table | Champ | Description | Type SQL | Clé | Null ? | Contraintes & Règles métier | Référence FK |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- | :--- |
