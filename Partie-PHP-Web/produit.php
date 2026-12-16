@@ -1,36 +1,104 @@
 <?php
-$pageTitle = 'Casque Horizon';
+require_once __DIR__ . '/connect.inc.php';
+
+$productId = max(0, (int) ($_GET['id'] ?? 0));
+$sqlProduct = 'SELECT p.*, sc.nomSousCategorie, c.idCategorie, c.nomCategorie,
+                      ip.urlImage, pr.pourcentage, pr.dateDebut, pr.dateFin
+               FROM Produits p
+               JOIN SousCategories sc ON sc.idSousCategorie = p.idSousCategorie
+               JOIN Categories c ON c.idCategorie = sc.idCategorie
+               LEFT JOIN ImagesProduits ip ON ip.idProduit = p.idProduit AND ip.estPrincipale = 1
+               LEFT JOIN Promotions pr ON pr.idPromo = p.idPromo';
+if ($productId > 0) {
+    $stmtProduct = $conn->prepare($sqlProduct . ' WHERE p.idProduit = ?');
+    $stmtProduct->execute([$productId]);
+} else {
+    $stmtProduct = $conn->query($sqlProduct . ' WHERE p.estDispo = 1 ORDER BY p.idProduit LIMIT 1');
+}
+$product = $stmtProduct->fetch();
+
+if (!$product) {
+    http_response_code(404);
+}
+
+$pageTitle = $product['nomProduit'] ?? 'Produit introuvable';
 $activePage = 'produits';
 require __DIR__ . '/includes/header.php';
 ?>
+<?php if (!$product): ?>
+    <section class="product-detail section-wrap">
+        <div class="breadcrumbs"><a href="index.php">Accueil</a><span>/</span><a href="categories.php">Nos univers</a><span>/</span><span>Produit introuvable</span></div>
+        <h1>Produit introuvable</h1>
+        <p class="product-lead">Ce produit n’existe pas ou n’est plus disponible.</p>
+        <a class="text-link" href="categories.php">Retour aux produits <span>↗</span></a>
+    </section>
+<?php else: ?>
+    <?php
+    $productId = (int) $product['idProduit'];
+    $price = (float) $product['prixProduit'];
+    if ($product['pourcentage'] !== null && date('Y-m-d') >= $product['dateDebut'] && date('Y-m-d') <= $product['dateFin']) {
+        $price *= 1 - (float) $product['pourcentage'] / 100;
+    }
+    $stmtReviews = $conn->prepare("SELECT COUNT(*) AS nbAvis, AVG(note) AS noteMoyenne FROM Avis WHERE idProduit = ? AND statutModeration = 'Validé'");
+    $stmtReviews->execute([$productId]);
+    $reviews = $stmtReviews->fetch();
+
+    $stmtRelated = $conn->prepare('SELECT p.idProduit, p.nomProduit, p.prixProduit, ip.urlImage
+                                   FROM Produits p
+                                   LEFT JOIN ImagesProduits ip ON ip.idProduit = p.idProduit AND ip.estPrincipale = 1
+                                   WHERE p.idSousCategorie = ? AND p.idProduit <> ?
+                                   ORDER BY p.estDispo DESC, p.idProduit DESC
+                                   LIMIT 2');
+    $stmtRelated->execute([(int) $product['idSousCategorie'], $productId]);
+    $relatedProducts = $stmtRelated->fetchAll();
+    ?>
 <section class="product-detail section-wrap">
-    <div class="breadcrumbs"><a href="index.php">Accueil</a><span>/</span><a href="categories.php">Exploration</a><span>/</span><span>Casque Horizon</span></div>
+    <div class="breadcrumbs"><a href="index.php">Accueil</a><span>/</span><a href="categories.php?cat=<?= (int) $product['idCategorie'] ?>"><?= htmlspecialchars($product['nomCategorie'], ENT_QUOTES, 'UTF-8') ?></a><span>/</span><span><?= htmlspecialchars($product['nomProduit'], ENT_QUOTES, 'UTF-8') ?></span></div>
     <div class="product-layout">
         <div class="product-gallery">
-            <div class="gallery-main"><img src="assets/images/casque.jpg" alt="Casque d’astronaute Horizon"><span class="gallery-index">01</span></div>
+            <div class="gallery-main<?= empty($product['urlImage']) ? ' image-placeholder' : '' ?>">
+                <?php if (!empty($product['urlImage'])): ?>
+                    <img src="<?= htmlspecialchars($product['urlImage'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($product['nomProduit'], ENT_QUOTES, 'UTF-8') ?>">
+                <?php else: ?>
+                    <span>Image du produit</span>
+                <?php endif; ?>
+                <span class="gallery-index">01</span>
+            </div>
             <div class="purchase-row">
-                <label class="visually-hidden" for="product-size">Taille</label>
-                <select id="product-size" name="taille" class="size-chip">
-                    <option value="S">S</option>
-                    <option value="M">M</option>
-                    <option value="L">L</option>
-                </select>
                 <label class="visually-hidden" for="product-quantity">Quantité</label>
-                <input id="product-quantity" class="fake-quantity" type="number" name="quantite" min="1" value="1">
+                <input id="product-quantity" class="fake-quantity" type="number" name="quantite" min="1" max="<?= max(1, (int) $product['stock']) ?>" value="1" <?= (!$product['estDispo'] || (int) $product['stock'] < 1) ? 'disabled' : '' ?>>
             </div>
         </div>
         <div class="product-info">
-            <span class="eyebrow">Exploration · Équipement</span><h1>Casque Horizon</h1>
-            <div class="rating-line"><span class="stars">★★★★★</span><a href="avis.php">4/5 · 10 avis</a></div>
-            <p class="detail-price">249,00 € <span>TTC</span></p>
-            <p class="product-lead">Un champ de vision dégagé. Une protection fiable. Le compagnon idéal pour vos sorties hors station.</p>
-            <div class="detail-description"><h2>Infos produit</h2><p>Conçu pour accompagner chaque exploration, le casque Horizon associe confort, visibilité et résistance dans un design pensé pour les environnements extrêmes.</p><ul><li>Visière panoramique à finition dorée</li><li>Coque légère et résistante</li><li>Doublure intérieure confortable</li><li>Compatible avec les équipements de la collection Nova</li></ul></div>
-            <div class="static-cta">Ajouter au panier <span>↗</span></div>
+            <span class="eyebrow"><?= htmlspecialchars($product['nomCategorie'] . ' · ' . $product['nomSousCategorie'], ENT_QUOTES, 'UTF-8') ?></span><h1><?= htmlspecialchars($product['nomProduit'], ENT_QUOTES, 'UTF-8') ?></h1>
+            <div class="rating-line"><span class="stars"><?= $reviews['noteMoyenne'] ? str_repeat('★', (int) round((float) $reviews['noteMoyenne'])) . str_repeat('☆', 5 - (int) round((float) $reviews['noteMoyenne'])) : '☆☆☆☆☆' ?></span><a href="avis.php?id=<?= $productId ?>"><?= $reviews['noteMoyenne'] ? number_format((float) $reviews['noteMoyenne'], 1, ',', '') . '/5' : 'Aucun avis' ?> · <?= (int) $reviews['nbAvis'] ?> avis</a></div>
+            <p class="detail-price"><?= number_format($price, 2, ',', ' ') ?> € <span>TTC</span></p>
+            <p class="product-lead"><?= nl2br(htmlspecialchars($product['descriptionProduit'], ENT_QUOTES, 'UTF-8')) ?></p>
+            <div class="detail-description"><h2>Infos produit</h2><p><?= nl2br(htmlspecialchars($product['descriptionProduit'], ENT_QUOTES, 'UTF-8')) ?></p>
+                <?php if (!empty($product['nomMarque'])): ?><p>Marque : <?= htmlspecialchars($product['nomMarque'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
+                <?php if ($product['surfaceProduit'] !== null): ?><p>Surface : <?= number_format((float) $product['surfaceProduit'], 2, ',', ' ') ?> ha</p><?php endif; ?>
+                <p><?= (!$product['estDispo'] || (int) $product['stock'] < 1) ? 'Indisponible' : 'En stock : ' . (int) $product['stock'] ?></p>
+            </div>
+            <div class="static-cta<?= (!$product['estDispo'] || (int) $product['stock'] < 1) ? ' is-disabled' : '' ?>">Ajouter au panier <span>↗</span></div>
             <p class="shipping-note">Livraison offerte dès 150 € d’achat</p>
         </div>
     </div>
-    <section class="often-bought"><div class="section-heading"><div><span class="eyebrow">Complétez votre équipement</span><h2>Souvent acheté avec</h2></div><a class="text-link" href="categories.php">Tout voir <span>↗</span></a></div>
-        <div class="related-grid"><a href="produit.php" class="related-card"><img class="related-art" src="assets/images/gants.webp" alt="Gants d’astronaute"><div><span>Accessoire</span><h3>Gants de mission</h3><b>89,00 €</b></div></a><a href="produit.php" class="related-card"><div class="related-art image-placeholder" role="img" aria-label="Emplacement pour l’image du Pack Explorateur">Image du produit</div><div><span>Exploration</span><h3>Pack Explorateur</h3><b>179,00 €</b></div></a></div>
+    <section class="often-bought"><div class="section-heading"><div><span class="eyebrow">Complétez votre équipement</span><h2>Dans le même univers</h2></div><a class="text-link" href="categories.php?sub=<?= (int) $product['idSousCategorie'] ?>">Tout voir <span>↗</span></a></div>
+        <?php if ($relatedProducts): ?>
+            <div class="related-grid">
+                <?php foreach ($relatedProducts as $related): ?>
+                    <a href="produit.php?id=<?= (int) $related['idProduit'] ?>" class="related-card">
+                        <?php if (!empty($related['urlImage'])): ?>
+                            <img class="related-art" src="<?= htmlspecialchars($related['urlImage'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($related['nomProduit'], ENT_QUOTES, 'UTF-8') ?>">
+                        <?php else: ?>
+                            <div class="related-art image-placeholder" role="img" aria-label="Image indisponible">Image du produit</div>
+                        <?php endif; ?>
+                        <div><span><?= htmlspecialchars($product['nomSousCategorie'], ENT_QUOTES, 'UTF-8') ?></span><h3><?= htmlspecialchars($related['nomProduit'], ENT_QUOTES, 'UTF-8') ?></h3><b><?= number_format((float) $related['prixProduit'], 2, ',', ' ') ?> €</b></div>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
     </section>
 </section>
+<?php endif; ?>
 <?php require __DIR__ . '/includes/footer.php'; ?>
