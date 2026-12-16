@@ -7,6 +7,18 @@ Ce dépôt regroupe l'ensemble du code source, de la documentation de conception
 
 ---
 
+## La SAE est divisé en 4 Sprint ( pour la parti Web)
+
+- Sprint 0 : Mise en place du projet, backlog produit, première réunion client, mise en place des user story avec validation client, mise en place des issues en fonction des user story, mise en place du github.
+
+- Sprint 1 : Commencement du site par rapport au issue prévu sur le sprint 1, sprint review semaine 48 avec le client pour savoir si le début du site leur convient avec, s'il y a des rajouts de fonction.
+
+- Sprint 2 : Suite du site par rapport au issue prévu sur le sprint 2, sprint review semaine 50 avec le client pour savoir si le début du site leur convient avec, s'il y a des rajouts de fonction.
+
+- Sprint 3 : Finalisation du site par rapport au issue prévu sur le sprint 3, réunion avec le client sur la semaine 1 afin de lui rendre le projet.
+
+---
+
 ## L'équipe — Groupe 2A8
 
 | Membre | Rôle | Profil GitHub |
@@ -32,12 +44,15 @@ Ce dépôt regroupe l'ensemble du code source, de la documentation de conception
 | Mardi 15/12/2026 | Sem 51 | Sprint 3 | Journée |
 | Mercredi 16/12/2026 | Sem 51 | Sprint 3 | 14h15 – 17h10 |
 | Jeudi 17/12/2026 | Sem 51 | Sprint 3 | 09h30 – 12h30 |
+| Vendredi 18/12/2026 | Sem 51 | Sprint 3 | 08h00 – 12h30 |
+
+L'oral de PHP du vendredi ayant été fait la semaine d'avant, la matinée se fait en télétravail.
 
 ---
 
 ## Technologies utilisées
 
-* **Site Web E-Commerce :** PHP , HTML5 / CSS3
+* **Site Web E-Commerce :** PHP , HTML5 / CSS3 , JavaScript
 * **Base de données :** MySQL
 * **Application lourde & Ordonnancement :** Java (JavaFX), Python 
 * **Gestion de projet :** GitHub
@@ -76,18 +91,53 @@ Ce dépôt regroupe l'ensemble du code source, de la documentation de conception
 
 * **Product Backlog & Tableau Kanban :** [Lien vers GitHub Projects](https://github.com/users/ACSClaw/projects/2)
 * **Issues & User Stories :** [Lien vers l'onglet Issues](https://github.com/ACSClaw/sae-devapp/tree/main/US)
+* **Contrat d'équipe :** [Lien vers le contrat d'équipe](Document/Parti-COM/contrat_equipe.md)
 
 ---
 
 ## Documentation & Livrables
 
-* [Contrat d'équipe](docs/contrat_equipe.md)
-* [Documentation de conception (UC, Classes métiers, DSS)](docs/conception.md)
-* [Base de données (Dictionnaire de données & Schéma relationnel)](https://github.com/ACSClaw/sae-devapp/blob/main/Docs/bd.md)
-* [Charte graphique & SEP](docs/web.md)
-* [Documentation utilisateur](docs/utilisateur.md)
-* [Cahier de recette (PHP)](tests/cahier_recette.md)
-* [Rapport d'Audit e-commerce (fin Sprint 3)](docs/audit.pdf)
+| Sem/Date(précise) | Nom | Lien | Retour Prof |
+|---|---|---|---|
+| Sem 47| CR Réunion || |
+| Sem 47 | ODJ Réunion || |
+| Sem 47| Backlog Produit en PDF |[Backlog Produit](Document/Parti-GPO/Backlogs_produit_PlantUs.pdf) | |
+| Sem 48 | ODJ Réunion || |
+| Sem 48| CR Réunion | | |
+| Sem 48 | Sprint Review (Sprint 1) | | |
+| 29/11/2026 | Conception BD | | | 
+| Sem 48| Diagramme de classe |[Diagramme de classe]() | |
+| Sem 48 | Schéma relationnelle BD |[Schéma relationnelle](Document/Parti-BD/schema-relationnel-G2A8.png) | |
+| Sem 48| Dico des données |[Dictionnaire des données](Document/Parti-BD/bd.md) | |
+| 29/11/2026 | Charte graphique Web + Schéma d'enchainement des pages |[SEP + Charte graphique]() | |
+| Sem 49 | CR Réunion | | |
+| Sem 49| ODJ Réunion | | |
+| Sem 49 | Eval Github Sprint 1 | | |
+| 6/12/26 | Script création BD | | |
+| 6/12/26| Trace d'éxécution | | |
+| Sem 49 | Insert demandé | | |
+| Sem 49| Select sur table demandé | | |
+| 6/12/26| Code et trace php | | |
+| Sem 50| CR Réunion | | |
+| Sem 50| ODJ Réunion | | |
+| Sem 50| Sprint Review (Sprint 2)| | |
+| 13/12/26| Code et test procédure stocké et trigger | | |
+| Sem 50| Oral grp/indiv sur code SQL | | |
+| 13/12/26 | Code et trace avec php | | |
+| Sem 51| CR Réunion | | |
+| Sem 51| ODJ Réunion | | |
+| Sem 51| Eval Github Sprint 2 | | |
+| 20/12/26| Cahier de recette PHP | | |
+| 20/12/26| Code et trace d'éxécution PHP | | |
+| Sem 51| Oral grp/indiv PHP | | |
+| Sem 1| CR Réunion | | |
+| Sem 1| ODJ Réunion | | |
+| Sem 1| Recette site Web | | |
+| Sem 1| Code zippé(PHP+SQL) | | |
+| Sem 2| CR Réunion | | |
+| Sem 2| ODJ Réunion | | |
+| Sem 2| Evaluation final | | |
+| Sem 2| ODJ Réunion || |
 
 ---
 
