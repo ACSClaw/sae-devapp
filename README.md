@@ -108,7 +108,7 @@ Prendre en compte que les rendus de PHP se font le mercredi, cela a été dit pa
 | Sem 48| CR Réunion | | |
 | Sem 48 | Sprint Review (Sprint 1) | | |
 | 29/11/2026 | Conception BD | | | 
-| Sem 48| Diagramme de classe |[Diagramme de classe](Document/Parti-BD/Diagramme-des-classes-G2A8.drawio.svg) | |
+| Sem 48| Diagramme de classe |[Diagramme de classe](Document/Parti-BD/Diagramme-des-classes-G2A8.drawio.png) | |
 | Sem 48 | Schéma relationnelle BD |[Schéma relationnelle](Document/Parti-BD/schema-relationnel-G2A8.png) | |
 | Sem 48| Dico des données |[Dictionnaire des données](Document/Parti-BD/bd.md#3-dictionnaire-de-donnees-complet) | |
 | 29/11/2026 | Charte graphique Web + Schéma d'enchainement des pages |[SEP + Charte graphique](Document/Parti-PHP/SEP%20SAE.svg)| |
