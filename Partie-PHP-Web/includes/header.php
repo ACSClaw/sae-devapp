@@ -1,18 +1,35 @@
 <?php
 /*
- * Header commun à toutes les pages.
- *   - @author ACSClaw      : structure du header, bloc connexion / déconnexion
- *   - @author oumarali-afk : navigation et formulaire de recherche d'origine
+- Header commun à toutes les pages.
+-   - @author ACSClaw      : structure du header, bloc connexion / déconnexion
+-   - @author oumarali-afk : navigation et formulaire de recherche d'origine
+-   - @author hexootik : affichage dynamique des catégories et sous-catégories
  */
-// Header commun : on démarre la session pour savoir si un utilisateur est connecté.
-session_start();
+// Header commun : on démarre la session si elle n'est pas déjà ouverte.
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+require_once __DIR__ . '/../connect.inc.php';
+
+// Récupération dynamique des catégories et sous-catégories
+$navCategories =$conn->query('SELECT idCategorie, nomCategorie FROM Categories ORDER BY nomCategorie ASC')->fetchAll();
+$navSousCategories =$conn->query('SELECT idSousCategorie, nomSousCategorie, idCategorie FROM SousCategories ORDER BY nomSousCategorie ASC')->fetchAll();
+
+$navSubByParent = []; // Dictionnaire des catégories
+foreach ($navSousCategories as $sc) {
+    $navSubByParent[$sc['idCategorie']][] = $sc; // Ajout des sous catégories à leur catégories parent
+}
+
+$activeCat = (int) ($_GET['cat'] ?? 0);
+$activeSub = (int) ($_GET['sub'] ?? 0);
+
 // Booléen réutilisé plus bas pour afficher soit « Bonjour ... », soit l'icône de connexion.
 $estConnecte = isset($_SESSION['idUtilisateur']);
 // Valeurs par défaut si la page appelante n'a pas défini de titre / d'onglet actif.
-$pageTitle = $pageTitle ?? 'The Star Land Company';
-$activePage = $activePage ?? '';
-$imagePath ='assets/images/v1.webp';
-$altText = 'The Star Land Company';
+$pageTitle =$pageTitle ?? 'The Star Land Company';
+$activePage =$activePage ?? '';
+$imagePath = 'assets/images/v1.webp';$altText = 'The Star Land Company';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -27,9 +44,7 @@ $altText = 'The Star Land Company';
 <body>
 <header class="site-header">
     <div class="header-main">
-        
-        <a href="index.php"><img src="<?= htmlspecialchars($imagePath, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($altText, ENT_QUOTES, 'UTF-8') ?>">
-        </a>
+        <a href="index.php"><img src="<?= htmlspecialchars($imagePath, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($altText, ENT_QUOTES, 'UTF-8') ?>"></a>
         <div class="header-content">
             <nav class="primary-nav" aria-label="Navigation principale">
                 <a class="<?= $activePage === 'home' ? 'is-active' : '' ?>" href="index.php">Accueil</a>
@@ -75,7 +90,7 @@ $altText = 'The Star Land Company';
                                 <a href="compte.php" role="menuitem">Paramètres du compte</a>
                                 <a href="commandes.php" role="menuitem">Mes commandes</a>
                                 <a href="mes-parcelles.php" role="menuitem">Mes parcelles</a>
-                                <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
+                                <?php if (strtoupper($_SESSION['role'] ?? '') === 'ADMIN'): ?>
                                     <hr class="dropdown-divider">
                                     <a href="admin/index.php" role="menuitem">Espace Admin</a>
                                 <?php endif; ?>
@@ -96,11 +111,18 @@ $altText = 'The Star Land Company';
         </div>
     </div>
     <nav class="category-nav" aria-label="Catégories">
-        <a href="categories.php">Astronautes</a>
-        <a href="categories.php">Exploration</a>
-        <a href="categories.php">Mobilier</a>
-        <a href="categories.php?type=lune">Parcelles Lune</a>
-        <a href="categories.php?type=mars">Parcelles Mars</a>
+            <?php foreach ($navCategories as $cat): ?>
+                <?php $idCat = (int) $cat['idCategorie']; ?>
+                <a class="<?= ($activeCat === $idCat && $activeSub === 0) ? 'is-active' : '' ?>" href="categories.php?cat=<?= $idCat ?>">
+                    <?= htmlspecialchars($cat['nomCategorie'], ENT_QUOTES, 'UTF-8') ?>
+                </a>
+                <?php foreach ($navSubByParent[$idCat] ?? [] as $sc): ?>
+                    <?php $idSub = (int) $sc['idSousCategorie']; ?>
+                    <a class="<?= $activeSub === $idSub ? 'is-active' : '' ?>" href="categories.php?cat=<?= $idCat ?>&sub=<?= $idSub ?>">
+                        <?= htmlspecialchars($sc['nomSousCategorie'], ENT_QUOTES, 'UTF-8') ?>
+                    </a>
+                <?php endforeach; ?>
+            <?php endforeach; ?>
     </nav>
 </header>
 <main>
