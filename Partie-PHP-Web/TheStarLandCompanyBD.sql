@@ -289,3 +289,191 @@ SET statutCommande = 'Validé'
 WHERE idCommande = @id_nouvelle_commande;
 
 SELECT idUtilisateur, pointFidelite FROM Utilisateurs WHERE idUtilisateur = 1;
+
+-- 1. UTILISATEURS
+
+INSERT INTO Utilisateurs (email, mdp, nom, prenom, adresse, role, dateInscription, telephone, dateNaissance, pointFidelite)
+VALUES ('tristan@starland.com', '2y10$exempleHashMotDePasseAdmin1', 'Emile-Chataing', 'Tristan', '12 Avenue de l''Espace, Toulouse', 'ADMIN', '2026-10-01 09:00:00', '0601020304', '2004-05-14', 500);
+
+INSERT INTO Utilisateurs (email, mdp, nom, prenom, adresse, role, dateInscription, telephone, dateNaissance, pointFidelite)
+VALUES ('smail@starland.com', '2y10$exempleHashMotDePasseAdmin2', 'Ouakli', 'Smail', '14 Rue des Étoiles, Toulouse', 'ADMIN', '2026-10-01 09:05:00', '0605060708', '2004-08-22', 500);
+
+INSERT INTO Utilisateurs (email, mdp, nom, prenom, adresse, role, dateInscription, telephone, dateNaissance, pointFidelite)
+VALUES ('arnold@starland.com', '2y10$exempleHashMotDePasseAdmin3', 'Nkounkou', 'Arnold', '8 Boulevard Galilée, Toulouse', 'ADMIN', '2026-10-01 09:10:00', '0609101112', '2004-02-11', 500);
+
+INSERT INTO Utilisateurs (email, mdp, nom, prenom, adresse, role, dateInscription, telephone, dateNaissance, pointFidelite)
+VALUES ('nino@starland.com', '2y10$exempleHashMotDePasseAdmin4', 'Galéa', 'Nino', '22 Impasse Apollo, Toulouse', 'ADMIN', '2026-10-01 09:15:00', '0613141516', '2004-11-30', 500);
+
+INSERT INTO Utilisateurs (email, mdp, nom, prenom, adresse, role, dateInscription, telephone, dateNaissance, pointFidelite)
+VALUES ('luca.astro@gmail.com', '2y10$exempleHashMotDePasseClient1', 'Moreau', 'Luca', '45 Rue de la République, Lyon', 'CLIENT', '2026-10-15 14:20:00', '0781828384', '1998-07-19', 120);
+
+INSERT INTO Utilisateurs (email, mdp, nom, prenom, adresse, role, dateInscription, telephone, dateNaissance, pointFidelite)
+VALUES ('wail.cosmos@gmail.com', '2y10$exempleHashMotDePasseClient2', 'Benali', 'Wail', '9 Place du Capitole, Toulouse', 'CLIENT', '2026-10-18 18:45:00', '0785868788', '2001-03-04', 50);
+
+
+-- 2. CATEGORIES
+
+INSERT INTO Categories (nomCategorie)
+VALUES ('Parcelles');
+
+INSERT INTO Categories (nomCategorie)
+VALUES ('Bases & Objets spatiaux');
+
+INSERT INTO Categories (nomCategorie)
+VALUES ('Astronautes');
+
+INSERT INTO Categories (nomCategorie)
+VALUES ('Packs');
+
+
+-- SOUS-CATEGORIES
+
+INSERT INTO SousCategories (nomSousCategorie, idCategorie)
+VALUES ('Parcelles Lune', 1);
+
+INSERT INTO SousCategories (nomSousCategorie, idCategorie)
+VALUES ('Parcelles Mars', 1);
+
+INSERT INTO SousCategories (nomSousCategorie, idCategorie)
+VALUES ('Bases spatiales', 2);
+
+INSERT INTO SousCategories (nomSousCategorie, idCategorie)
+VALUES ('Passerelles', 2);
+
+INSERT INTO SousCategories (nomSousCategorie, idCategorie)
+VALUES ('Satellites d''observation', 2);
+
+INSERT INTO SousCategories (nomSousCategorie, idCategorie)
+VALUES ('Combinaisons spatiales', 3);
+
+INSERT INTO SousCategories (nomSousCategorie, idCategorie)
+VALUES ('Casques et visières', 3);
+
+INSERT INTO SousCategories (nomSousCategorie, idCategorie)
+VALUES ('Packs Mission', 4);
+
+
+-- 3. PROMOTIONS
+
+INSERT INTO Promotions (nomPromo, pourcentage, dateDebut, dateFin)
+VALUES ('Conquête Martienne', 15.00, '2026-11-01', '2026-12-31');
+
+INSERT INTO Promotions (nomPromo, pourcentage, dateDebut, dateFin)
+VALUES ('Premiers Colons Lunaires', 10.00, '2026-12-01', '2027-01-31');
+
+INSERT INTO Promotions (nomPromo, pourcentage, dateDebut, dateFin)
+VALUES ('Offre Équipement EVA', 20.00, '2026-11-15', '2026-12-25');
+
+
+-- 4. PRODUITS
+
+-- PARCELLES LUNE
+
+INSERT INTO Produits (nomProduit, descriptionProduit, surfaceProduit, prixProduit, estDispo, stock, estPack, dateAjout, nomMarque, idSousCategorie, idPromo)
+VALUES ('Parcelle Mer de la Tranquillité (2 ha)', 'Terrain historique situé dans la célèbre Mare Tranquillitatis. Sol plat idéal pour une première installation lunaire.', 2.00, 5000.00, TRUE, 15, FALSE, '2026-11-01 10:00:00', 'StarLand Lunar', 1, 2);
+
+INSERT INTO Produits (nomProduit, descriptionProduit, surfaceProduit, prixProduit, estDispo, stock, estPack, dateAjout, nomMarque, idSousCategorie, idPromo)
+VALUES ('Parcelle Cratère Shackleton - Pôle Sud (5 ha)', 'Parcelle stratégique au bord du pôle Sud lunaire bénéficiant d''un ensoleillement quasi permanent et de réserves de glace proches.', 5.00, 14500.00, TRUE, 8, FALSE, '2026-11-02 11:00:00', 'StarLand Lunar', 1, NULL);
+
+INSERT INTO Produits (nomProduit, descriptionProduit, surfaceProduit, prixProduit, estDispo, stock, estPack, dateAjout, nomMarque, idSousCategorie, idPromo)
+VALUES ('Parcelle Océan des Tempêtes (10 ha)', 'Vaste étendue basaltique dans Oceanus Procellarum, parfaite pour déployer un complexe industriel ou un spatioport.', 10.00, 24000.00, TRUE, 5, FALSE, '2026-11-03 14:30:00', 'StarLand Lunar', 1, NULL);
+
+INSERT INTO Produits (nomProduit, descriptionProduit, surfaceProduit, prixProduit, estDispo, stock, estPack, dateAjout, nomMarque, idSousCategorie, idPromo)
+VALUES ('Parcelle Vallée Taurus-Littrow (1 ha)', 'Terrain d''exception niché entre de hauts massifs montagneux lunaires, offrant un panorama géologique unique.', 1.00, 3500.00, TRUE, 20, FALSE, '2026-11-04 09:15:00', 'StarLand Lunar', 1, 2);
+
+INSERT INTO Produits (nomProduit, descriptionProduit, surfaceProduit, prixProduit, estDispo, stock, estPack, dateAjout, nomMarque, idSousCategorie, idPromo)
+VALUES ('Parcelle Monts Apennins - Vue Terre (3 ha)', 'Parcelle rare sur les crêtes lunaires avec vue directe et permanente sur le croissant terrestre. Victime de son succès.', 3.00, 9800.00, FALSE, 0, FALSE, '2026-11-05 16:00:00', 'StarLand Lunar', 1, NULL);
+
+
+-- PARCELLES MARS
+
+INSERT INTO Produits (nomProduit, descriptionProduit, surfaceProduit, prixProduit, estDispo, stock, estPack, dateAjout, nomMarque, idSousCategorie, idPromo)
+VALUES ('Parcelle Olympus Mons - Flanc Sud (5 ha)', 'Terrain situé au pied du plus grand volcan du système solaire. Relief spectaculaire et sous-sol riche en minéraux.', 5.00, 16000.00, TRUE, 10, FALSE, '2026-11-06 10:20:00', 'Ares Estate', 2, 1);
+
+INSERT INTO Produits (nomProduit, descriptionProduit, surfaceProduit, prixProduit, estDispo, stock, estPack, dateAjout, nomMarque, idSousCategorie, idPromo)
+VALUES ('Parcelle Cratère Jezero (2 ha)', 'Ancien delta fluvial martien très prisé par les exobiologistes. Terrain stable prêt à accueillir un module d''habitation.', 2.00, 6000.00, TRUE, 12, FALSE, '2026-11-07 12:00:00', 'Ares Estate', 2, NULL);
+
+INSERT INTO Produits (nomProduit, descriptionProduit, surfaceProduit, prixProduit, estDispo, stock, estPack, dateAjout, nomMarque, idSousCategorie, idPromo)
+VALUES ('Parcelle Valles Marineris - Balcon du Canyon (8 ha)', 'Parcelle vertigineuse surplombant le plus grand canyon de Mars de plus de 7 km de profondeur.', 8.00, 22500.00, TRUE, 4, FALSE, '2026-11-08 15:40:00', 'Ares Estate', 2, 1);
+
+INSERT INTO Produits (nomProduit, descriptionProduit, surfaceProduit, prixProduit, estDispo, stock, estPack, dateAjout, nomMarque, idSousCategorie, idPromo)
+VALUES ('Parcelle Arcadia Planitia (15 ha)', 'Immense plaine des latitudes moyennes abritant d''importantes nappes de glace souterraine facilement exploitables.', 15.00, 38000.00, TRUE, 3, FALSE, '2026-11-09 17:10:00', 'Ares Estate', 2, NULL);
+
+INSERT INTO Produits (nomProduit, descriptionProduit, surfaceProduit, prixProduit, estDispo, stock, estPack, dateAjout, nomMarque, idSousCategorie, idPromo)
+VALUES ('Parcelle Elysium Planitia (3 ha)', 'Plaine volcanique calme et dégagée, recommandée pour les atterrissages de cargos lourds.', 3.00, 8900.00, TRUE, 9, FALSE, '2026-11-10 08:50:00', 'Ares Estate', 2, NULL);
+
+
+-- BASES SPATIALES ET INFRASTRUCTURES
+
+INSERT INTO Produits (nomProduit, descriptionProduit, surfaceProduit, prixProduit, estDispo, stock, estPack, dateAjout, nomMarque, idSousCategorie, idPromo)
+VALUES ('Base Lunaire Artemis-One', 'Dôme pressurisé modulaire pour 6 astronautes avec bouclier anti-micrométéorites, panneaux solaires orientables et serre.', 450.00, 90000.00, TRUE, 3, FALSE, '2026-11-11 11:00:00', 'OrbitalHab', 3, NULL);
+
+INSERT INTO Produits (nomProduit, descriptionProduit, surfaceProduit, prixProduit, estDispo, stock, estPack, dateAjout, nomMarque, idSousCategorie, idPromo)
+VALUES ('Base Martienne Ares-Alpha', 'Complexe résidentiel et scientifique autonome conçu pour résister aux tempêtes de poussière martiennes. Capacité 10 colons.', 820.00, 185000.00, TRUE, 2, FALSE, '2026-11-12 13:25:00', 'MarsTech Industries', 3, 1);
+
+INSERT INTO Produits (nomProduit, descriptionProduit, surfaceProduit, prixProduit, estDispo, stock, estPack, dateAjout, nomMarque, idSousCategorie, idPromo)
+VALUES ('Avant-Poste Sélénite Tycho-4', 'Station avancée compacte pour 2 chercheurs équipée d''un laboratoire d''analyse de régolithe et d''un sas double.', 180.00, 54000.00, TRUE, 5, FALSE, '2026-11-13 14:00:00', 'OrbitalHab', 3, NULL);
+
+INSERT INTO Produits (nomProduit, descriptionProduit, surfaceProduit, prixProduit, estDispo, stock, estPack, dateAjout, nomMarque, idSousCategorie, idPromo)
+VALUES ('Biosphère Martienne Chryse-Dome', 'Serre géodésique pressurisée produisant oxygène, eau recyclée et cultures hydroponiques pour colonie permanente.', 600.00, 120000.00, TRUE, 2, FALSE, '2026-11-14 10:10:00', 'BioCosmos', 3, NULL);
+
+INSERT INTO Produits (nomProduit, descriptionProduit, surfaceProduit, prixProduit, estDispo, stock, estPack, dateAjout, nomMarque, idSousCategorie, idPromo)
+VALUES ('Passerelle Pressurisée Courte (50m)', 'Tunnel flexible pressurisé permettant de relier en toute sécurité deux modules de base spatiale ou deux parcelles voisines.', 100.00, 15000.00, TRUE, 10, FALSE, '2026-11-15 16:30:00', 'OrbitalHab', 4, NULL);
+
+INSERT INTO Produits (nomProduit, descriptionProduit, surfaceProduit, prixProduit, estDispo, stock, estPack, dateAjout, nomMarque, idSousCategorie, idPromo)
+VALUES ('Satellite d''Observation Martien Phobos-Eye', 'Micro-satellite en orbite basse martienne offrant une surveillance vidéo HD continue de vos parcelles et installations.', NULL, 60000.00, TRUE, 4, FALSE, '2026-11-16 09:45:00', 'DeepSpace Optics', 5, NULL);
+
+
+-- COMBINAISONS ET CASQUES
+
+INSERT INTO Produits (nomProduit, descriptionProduit, surfaceProduit, prixProduit, estDispo, stock, estPack, dateAjout, nomMarque, idSousCategorie, idPromo)
+VALUES ('Combinaison EVA Lunaire "Séléné Mk-IV"', 'Combinaison extravéhiculaire renforcée contre le régolithe abrasif. Autonomie 8h, articulations motorisées et régulation thermique.', NULL, 12500.00, TRUE, 14, FALSE, '2026-11-17 11:20:00', 'AstroWear', 6, 3);
+
+INSERT INTO Produits (nomProduit, descriptionProduit, surfaceProduit, prixProduit, estDispo, stock, estPack, dateAjout, nomMarque, idSousCategorie, idPromo)
+VALUES ('Combinaison Martienne "Ares-Vanguard Pro"', 'Combinaison allégée à contre-pression mécanique conçue pour la gravité martienne. Résiste de -120°C à +30°C.', NULL, 16800.00, TRUE, 10, FALSE, '2026-11-18 15:00:00', 'MarsTech Industries', 6, 3);
+
+INSERT INTO Produits (nomProduit, descriptionProduit, surfaceProduit, prixProduit, estDispo, stock, estPack, dateAjout, nomMarque, idSousCategorie, idPromo)
+VALUES ('Combinaison d''Entraînement "Nova-Trainer"', 'Combinaison pressurisée légère idéale pour les vols suborbitaux, l''entraînement en piscine neutre et les transferts en navette.', NULL, 4200.00, TRUE, 25, FALSE, '2026-11-19 10:05:00', 'AstroWear', 6, NULL);
+
+INSERT INTO Produits (nomProduit, descriptionProduit, surfaceProduit, prixProduit, estDispo, stock, estPack, dateAjout, nomMarque, idSousCategorie, idPromo)
+VALUES ('Casque Extravéhiculaire Visière Dorée "Helios-X"', 'Casque haute résistance avec double visière filtrante plaquée or contre les radiations solaires et affichage tête haute (HUD).', NULL, 3400.00, TRUE, 18, FALSE, '2026-11-20 14:15:00', 'AstroWear', 7, 3);
+
+
+-- PACKS
+
+INSERT INTO Produits (nomProduit, descriptionProduit, surfaceProduit, prixProduit, estDispo, stock, estPack, dateAjout, nomMarque, idSousCategorie, idPromo)
+VALUES ('Pack Colonie Lunaire', 'L''offre tout-en-un pour démarrer votre présence sur la Lune : 1 Parcelle Mer de la Tranquillité (2 ha) + 1 Base Artemis-One + 1 Passerelle Pressurisée.', 2.00, 95000.00, TRUE, 3, TRUE, '2026-11-21 12:00:00', 'The Star Land Company', 8, NULL);
+
+INSERT INTO Produits (nomProduit, descriptionProduit, surfaceProduit, prixProduit, estDispo, stock, estPack, dateAjout, nomMarque, idSousCategorie, idPromo)
+VALUES ('Pack Pionnier Martien', 'Équipement complet de l''explorateur sur Mars : 1 Parcelle Cratère Jezero (2 ha) + 1 Combinaison Ares-Vanguard Pro + 1 Casque Helios-X.', 2.00, 22900.00, TRUE, 5, TRUE, '2026-11-22 12:30:00', 'The Star Land Company', 8, NULL);
+
+
+-- 5. COMPOSITION DES PACKS
+
+INSERT INTO CompositionPack (idPack, idProduit)
+VALUES (21, 1);
+
+INSERT INTO CompositionPack (idPack, idProduit)
+VALUES (21, 11);
+
+INSERT INTO CompositionPack (idPack, idProduit)
+VALUES (21, 15);
+
+INSERT INTO CompositionPack (idPack, idProduit)
+VALUES (22, 7);
+
+INSERT INTO CompositionPack (idPack, idProduit)
+VALUES (22, 18);
+
+INSERT INTO CompositionPack (idPack, idProduit)
+VALUES (22, 20);
+
+
+-- 6. MOYENS DE PAIEMENT
+
+INSERT INTO MoyensPaiement (typePaiement)
+VALUES ('Carte Bancaire');
+
+INSERT INTO MoyensPaiement (typePaiement)
+VALUES ('PayPal');
+
