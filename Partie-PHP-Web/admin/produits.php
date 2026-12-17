@@ -45,7 +45,7 @@ function ajouterImage(array $file, string $manualUrl, string &$uploadError): str
  * Enregistre plusieurs images secondaires (galerie) pour un produit.
  * Si le produit n'a pas encore d'image principale, la première devient principale.
  */
-function ajouterImagesGalerie(array $files, int $idProduit, bool$hasMainImage, PDO $conn, string &$uploadError): void{
+function ajouterImagesGalerie(array $files, int $idProduit, bool $hasMainImage, PDO $conn, string &$uploadError): void{
     if (empty($files['name']) || !is_array($files['name'])) {
         return;
     }
@@ -304,11 +304,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 // Listes de référence pour les menus déroulants
 $sousCategories = $conn->query('SELECT sc.idSousCategorie, sc.nomSousCategorie, c.nomCategorie FROM SousCategories sc, Categories c
-                               WHERE sc.idCategorie = c.idCategorie
-                               ORDER BY c.nomCategorie ASC, sc.nomSousCategorie ASC')->fetchAll();
+                                WHERE sc.idCategorie = c.idCategorie
+                                ORDER BY c.nomCategorie ASC, sc.nomSousCategorie ASC')->fetchAll();
 
 $promotions = $conn->query('SELECT idPromo, nomPromo, pourcentage FROM Promotions
-                           ORDER BY nomPromo ASC')->fetchAll();
+                            ORDER BY nomPromo ASC')->fetchAll();
 
 $promosById = [];
 foreach ($promotions as $promo) {
@@ -340,18 +340,20 @@ if ($editId > 0) {
 $search = trim($_GET['q'] ?? '');
 $filterSub = (int) ($_GET['sub'] ?? 0);
 
-$sqlProduits = 'SELECT p.*, sc.nomSousCategorie, c.nomCategorie, ip.urlImage FROM Produits p,SousCategories sc, Categories c
-                LEFT JOIN ImagesProduits ip ON ip.idProduit = p.idProduit AND ip.estPrincipale = 1,
-                WHERE p.idSousCategorie = sc.idSousCategorie
-                AND sc.idCategorie = c.idCategorie';
+$sqlProduits = 'SELECT p.*, sc.nomSousCategorie, c.nomCategorie, ip.urlImage FROM Produits p
+                LEFT JOIN ImagesProduits ip ON ip.idProduit = p.idProduit AND ip.estPrincipale = 1
+                JOIN SousCategories sc ON p.idSousCategorie = sc.idSousCategorie
+                JOIN Categories c sc.idCategorie = c.idCategorie';
 $params = [];
 
-if ($search !== '') {$sqlProduits .= ' AND (p.nomProduit LIKE ? OR p.nomMarque LIKE ?)';
-    $params[] = '%' .$search . '%';
-    $params[] = '%' .$search . '%';
+if ($search !== '') {
+    $sqlProduits .= ' AND (p.nomProduit LIKE ? OR p.nomMarque LIKE ?)';
+    $params[] = '%' . $search . '%';
+    $params[] = '%' . $search . '%';
 }
 
-if ($filterSub > 0) {$sqlProduits .= ' AND p.idSousCategorie = ?';
+if ($filterSub > 0) {
+    $sqlProduits .= ' AND p.idSousCategorie = ?';
     $params[] = $filterSub;
 }
 

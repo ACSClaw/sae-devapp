@@ -244,15 +244,15 @@ BEGIN
 END;/
 
 
--- Donne les points de fidélité du client lorsqu'une commande est validée
+-- Donne les points de fidélité du client lorsqu'une commande est Payée
 CREATE TRIGGER t_a_u_Commandes
 AFTER UPDATE ON Commandes
 FOR EACH ROW
 BEGIN
     DECLARE v_points_gagnes INT;
 
-    -- Vérifie que la commande vient tout juste de passer au statut 'Validé'
-    IF OLD.statutCommande <> 'Validé' AND NEW.statutCommande = 'Validé' THEN
+    -- Vérifie que la commande vient tout juste de passer au statut 'Payée'
+    IF OLD.statutCommande <> 'Payée' AND NEW.statutCommande = 'Payée' THEN
         
         -- 1 point par tranche complète de 10 €
         SET v_points_gagnes = NEW.totalCommande DIV 10;
@@ -285,7 +285,7 @@ SELECT idCommande, totalCommande, statutCommande FROM Commandes WHERE idCommande
 
 -- 3. Valider la commande (déclenche t_a_u_Commandes)
 UPDATE Commandes
-SET statutCommande = 'Validé'
+SET statutCommande = 'Payée'
 WHERE idCommande = @id_nouvelle_commande;
 
 SELECT idUtilisateur, pointFidelite FROM Utilisateurs WHERE idUtilisateur = 1;
