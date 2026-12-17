@@ -131,9 +131,9 @@ $detailLignes = [];
 $detailPaiements = [];
 
 if ($viewId > 0) {
-    $stmtDetail = $conn->prepare('SELECT c.*, u.nom, u.prenom, u.email, u.telephone, u.pointFidelite FROM Commandes c
-                                  JOIN Utilisateurs u ON c.idUtilisateur = u.idUtilisateur
-                                  WHERE c.idCommande = ?');
+    $stmtDetail = $conn->prepare('SELECT c.*, u.nom, u.prenom, u.email, u.telephone, u.pointFidelite FROM Commandes c,Utilisateurs u
+                                  WHERE c.idUtilisateur = u.idUtilisateur
+                                  AND c.idCommande = ?');
     $stmtDetail->execute([$viewId]);
     $detailCommande = $stmtDetail->fetch() ?: null;
 
@@ -147,9 +147,9 @@ if ($viewId > 0) {
         $stmtLignes->execute([$viewId]);
         $detailLignes = $stmtLignes->fetchAll();
 
-        $stmtPays = $conn->prepare('SELECT pay.*, mp.typePaiement FROM Paiements pay
-                                    JOIN MoyensPaiement mp ON pay.idMoyenPaiement = mp.idMoyenPaiement
-                                    WHERE pay.idCommande = ?
+        $stmtPays = $conn->prepare('SELECT pay.*, mp.typePaiement FROM Paiements pay,MoyensPaiement mp
+                                    WHERE pay.idMoyenPaiement = mp.idMoyenPaiement
+                                    AND pay.idCommande = ?
                                     ORDER BY pay.datePaiement DESC');
         $stmtPays->execute([$viewId]);
         $detailPaiements = $stmtPays->fetchAll();
@@ -228,7 +228,7 @@ require_once __DIR__ . '/includes/admin_header.php';
                 <div style="font-size: 0.88rem; color: #a1a1aa; margin-top: 4px;">
                     <?= htmlspecialchars($detailCommande['email'], ENT_QUOTES, 'UTF-8') ?>
                     <?php if (!empty($detailCommande['telephone'])): ?>
-                        • <?= htmlspecialchars($detailCommande['telephone'], ENT_QUOTES, 'UTF-8') ?>
+                        - <?= htmlspecialchars($detailCommande['telephone'], ENT_QUOTES, 'UTF-8') ?>
                     <?php endif; ?>
                 </div>
                 <div style="font-size: 0.85rem; color: #a1a1aa; margin-top: 6px;">
