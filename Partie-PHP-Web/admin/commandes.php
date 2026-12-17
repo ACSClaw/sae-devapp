@@ -10,6 +10,13 @@ $error = '';
 $statutsCommande = ['En attente', 'Payée', 'Livrée', 'Annulée'];
 $statutsPaiement = ['En attente', 'Réussi', 'Échoué'];
 
+$transitionsAutorisees = [
+    'En attente' => ['Payée', 'Annulée'],
+    'Payée'      => ['Livrée', 'Annulée'],
+    'Livrée'     => [],
+    'Annulée'    => [],
+];
+
 /**
  * Retourne la classe CSS de badge correspondant à un statut de commande.
  */
@@ -66,6 +73,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if ($ancienStatut === false) {
                         $conn->rollBack();
                         $error = 'Commande introuvable.';
+                    } elseif ($ancienStatut === $nouveauStatut) {
+                        $conn->rollBack();
+                        $error = 'La commande #' . $idCommande . ' a déjà le statut « ' . $nouveauStatut . ' ».';
+                    } elseif (!in_array($nouveauStatut, $transitionsAutorisees[$ancienStatut] ?? [], true)) {
+                        $conn->rollBack();
+                        $error = 'Transition interdite : impossible de passer de « ' . $ancienStatut . ' » à « ' . $nouveauStatut . ' ».';
                     } else {
                         $stmtUpd = $conn->prepare('UPDATE Commandes
                                                    SET statutCommande = ?
@@ -73,7 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $stmtUpd->execute([$nouveauStatut, $idCommande]);
 
                         // Si la commande passe en Annulée, on réintègre le stock des produits
-                        if ($nouveauStatut === 'Annulée' && $ancienStatut !== 'Annulée') {
+                        if ($nouveauStatut === 'Annulée') {
                             $stmtLignes = $conn->prepare('SELECT idProduit, nbProduit FROM LigneCommande
                                                           WHERE idCommande = ?');
                             $stmtLignes->execute([$idCommande]);
@@ -89,9 +102,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                         $conn->commit();
 
-                        if ($nouveauStatut === 'Payée' && $ancienStatut !== 'Payée') {
+                        if ($nouveauStatut === 'Payée') {
                             $success = 'Commande #' . $idCommande . ' passée en « Payée » (points de fidélité crédités automatiquement).';
-                        } elseif ($nouveauStatut === 'Annulée' && $ancienStatut !== 'Annulée') {
+                        } elseif ($nouveauStatut === 'Annulée') {
                             $success = 'Commande #' . $idCommande . ' annulée et stock réintégré.';
                         } else {
                             $success = 'Statut de la commande #' . $idCommande . ' mis à jour (« ' . $nouveauStatut . ' »).';
@@ -436,20 +449,24 @@ require_once __DIR__ . '/includes/admin_header.php';
                             </td>
 
                             <td>
-                                <form method="post" class="inline-form" style="gap: 6px;">
-                                    <input type="hidden" name="action" value="update_statut">
-                                    <input type="hidden" name="idCommande" value="<?= $idCmd ?>">
-                                    <select name="statutCommande" style="min-width: 120px;">
-                                        <?php foreach ($statutsCommande as $st): ?>
-                                            <option value="<?= $st ?>" <?= $cmd['statutCommande'] === $st ? 'selected' : '' ?>>
-                                                <?= $st ?>
+                                <?php $suivants = $transitionsAutorisees[$cmd['statutCommande']] ?? []; ?>
+                                <?php if (!empty($suivants)): ?>
+                                    <form method="post" class="inline-form" style="gap: 6px;">
+                                        <input type="hidden" name="action" value="update_statut">
+                                        <input type="hidden" name="idCommande" value="<?= $idCmd ?>">
+                                        <select name="statutCommande" style="min-width: 120px;">
+                                            <option value="<?= htmlspecialchars($cmd['statutCommande'], ENT_QUOTES, 'UTF-8') ?>" selected>
+                                                <?= htmlspecialchars($cmd['statutCommande'], ENT_QUOTES, 'UTF-8') ?>
                                             </option>
-                                        <?php endforeach; ?>
-                                    </select>
-                                    <button type="submit" class="btn btn-secondary" style="padding: 6px 10px;">OK</button>
-                                </form>
+                                            <?php foreach ($suivants as $st): ?>
+                                                <option value="<?= $st ?>"><?= $st ?></option>
+                                            <?php endforeach; ?>
+                                        </select>
+                                        <button type="submit" class="btn btn-secondary" style="padding: 6px 10px;">OK</button>
+                                    </form>
+                                <?php endif; ?>
 
-                                <div style="margin-top: 6px;">
+                                <div style="<?= !empty($suivants) ? 'margin-top: 6px;' : '' ?>">
                                     <span class="badge <?= badgeStatutCommande($cmd['statutCommande']) ?>">
                                         <?= htmlspecialchars($cmd['statutCommande'], ENT_QUOTES, 'UTF-8') ?>
                                     </span>

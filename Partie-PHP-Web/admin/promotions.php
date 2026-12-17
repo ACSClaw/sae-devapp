@@ -259,7 +259,7 @@ require_once __DIR__ . '/includes/admin_header.php';
         <?php endif; ?>
 
         <div class="form-grid">
-            <div>
+            <div class="form-group">
                 <label for="nomPromo">Nom de la promotion *</label>
                 <input
                     type="text"
@@ -272,7 +272,7 @@ require_once __DIR__ . '/includes/admin_header.php';
                 >
             </div>
 
-            <div>
+            <div class="form-group">
                 <label for="pourcentage">Réduction (%) *</label>
                 <input
                     type="number"
@@ -287,7 +287,7 @@ require_once __DIR__ . '/includes/admin_header.php';
                 >
             </div>
 
-            <div>
+            <div class="form-group">
                 <label for="dateDebut">Date de début *</label>
                 <input
                     type="date"
@@ -298,7 +298,7 @@ require_once __DIR__ . '/includes/admin_header.php';
                 >
             </div>
 
-            <div>
+            <div class="form-group">
                 <label for="dateFin">Date de fin *</label>
                 <input
                     type="date"

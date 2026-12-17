@@ -66,33 +66,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 } elseif ($idUser === $currentAdminId) {
                     $error = 'Vous ne pouvez pas modifier votre propre rôle.';
                 } else {
-                    $stmtCur = $conn->prepare('SELECT role FROM Utilisateurs
+                    $stmtUpd = $conn->prepare('UPDATE Utilisateurs
+                                               SET role = ?
                                                WHERE idUtilisateur = ?');
-                    $stmtCur->execute([$idUser]);
-                    $ancienRole = $stmtCur->fetchColumn();
+                    $stmtUpd->execute([$nouveauRole, $idUser]);
 
-                    if ($ancienRole === false) {
-                        $error = 'Utilisateur introuvable.';
+                    if ($stmtUpd->rowCount() === 0) {
+                        $error = 'Utilisateur introuvable ou rôle inchangé.';
                     } else {
-                        $bloquerDernierAdmin = false;
-
-                        if ($ancienRole === 'ADMIN' && $nouveauRole !== 'ADMIN') {
-                            $nbAdmins = (int) $conn->query("SELECT COUNT(*) FROM Utilisateurs
-                                                            WHERE role = 'ADMIN'")->fetchColumn();
-                            if ($nbAdmins <= 1) {
-                                $bloquerDernierAdmin = true;
-                            }
-                        }
-
-                        if ($bloquerDernierAdmin) {
-                            $error = 'Impossible de rétrograder le dernier administrateur du site.';
-                        } else {
-                            $stmtUpd = $conn->prepare('UPDATE Utilisateurs
-                                                       SET role = ?
-                                                       WHERE idUtilisateur = ?');
-                            $stmtUpd->execute([$nouveauRole, $idUser]);
-                            $success = 'Rôle de l\'utilisateur #' . $idUser . ' passé en « ' . $nouveauRole . ' ».';
-                        }
+                        $success = 'Rôle de l\'utilisateur #' . $idUser . ' passé en « ' . $nouveauRole . ' ».';
                     }
                 }
                 break;
