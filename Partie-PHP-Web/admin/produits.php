@@ -109,7 +109,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $conn->beginTransaction();
 
                     $stmt = $conn->prepare('INSERT INTO Produits (nomProduit, descriptionProduit, surfaceProduit, prixProduit, estDispo, stock, estPack, dateAjout, nomMarque, idSousCategorie, idPromo)
-                                            VALUES (?, ?, ?, ?, ?, ?, ?, CURDATE(), ?, ?, ?)');
+                                            VALUES (?, ?, ?, ?, ?, ?, ?, NOW(), ?, ?, ?)');
                     $stmt->execute([$nom,$description,$surface,$prix,$estDispo,$stock,$estPack,$marque,$idSousCat,$idPromo,]);
 
                     $newId = (int) $conn->lastInsertId();
@@ -343,7 +343,8 @@ $filterSub = (int) ($_GET['sub'] ?? 0);
 $sqlProduits = 'SELECT p.*, sc.nomSousCategorie, c.nomCategorie, ip.urlImage FROM Produits p
                 LEFT JOIN ImagesProduits ip ON ip.idProduit = p.idProduit AND ip.estPrincipale = 1
                 JOIN SousCategories sc ON p.idSousCategorie = sc.idSousCategorie
-                JOIN Categories c sc.idCategorie = c.idCategorie';
+                JOIN Categories c ON sc.idCategorie = c.idCategorie
+                WHERE 1 = 1';
 $params = [];
 
 if ($search !== '') {
@@ -361,7 +362,7 @@ $sqlProduits .= ' ORDER BY p.idProduit DESC';
 
 $stmtProds = $conn->prepare($sqlProduits);
 $stmtProds->execute($params);
-$produits =$stmtProds->fetchAll();
+$produits = $stmtProds->fetchAll();
 
 require_once __DIR__ . '/includes/admin_header.php';
 ?>
