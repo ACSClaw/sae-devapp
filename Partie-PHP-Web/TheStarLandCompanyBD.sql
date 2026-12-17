@@ -178,6 +178,7 @@ CREATE TABLE MoyensPaiement (
     typePaiement VARCHAR(50) NOT NULL UNIQUE
 );
 
+
 CREATE TABLE Paiements (
     idPaiement INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     montant DECIMAL(10, 2) NOT NULL,
@@ -210,6 +211,10 @@ CREATE TABLE Certificats (
 );
 
 
+-- TRIGGERS
+
+DELIMITER //
+
 -- Décrémente le stock et met à jour la disponibilité après l'ajout d'une ligne de commande
 CREATE TRIGGER t_a_i_LigneCommande
 AFTER INSERT ON LigneCommande
@@ -241,19 +246,17 @@ BEGIN
         SET stock = v_nouveau_stock
         WHERE idProduit = NEW.idProduit;
     END IF;
-END;/
+END //
 
-
--- Donne les points de fidélité du client lorsqu'une commande est validée
+-- Donne les points de fidélité du client lorsqu'une commande est Payée
 CREATE TRIGGER t_a_u_Commandes
 AFTER UPDATE ON Commandes
 FOR EACH ROW
 BEGIN
     DECLARE v_points_gagnes INT;
 
-    -- Vérifie que la commande vient tout juste de passer au statut 'Validé'
-    IF OLD.statutCommande <> 'Validé' AND NEW.statutCommande = 'Validé' THEN
-        
+    -- Vérifie que la commande vient tout juste de passer au statut 'Payée'
+    IF OLD.statutCommande <> 'Payée' AND NEW.statutCommande = 'Payée' THEN
         -- 1 point par tranche complète de 10 €
         SET v_points_gagnes = NEW.totalCommande DIV 10;
 
@@ -263,32 +266,11 @@ BEGIN
             SET pointFidelite = pointFidelite + v_points_gagnes
             WHERE idUtilisateur = NEW.idUtilisateur;
         END IF;
-
     END IF;
-END;/
+END //
 
+DELIMITER ;
 
-
--- 1. Créer une commande pour l'utilisateur 1
-INSERT INTO Commandes (dateCommande, statutCommande, totalCommande, adresseLivraison, fraisLivraison, idUtilisateur)
-VALUES (NOW(), 'En attente', 110.00, '12 rue des Étoiles, 31000 Toulouse', 5.00, 1);
-
--- Stocker l'ID de la commande créée dans une variable SQL
-SET @id_nouvelle_commande = LAST_INSERT_ID();
-
--- 2. Insérer une ligne de commande (déclenche t_a_i_LigneCommande)
-INSERT INTO LigneCommande (idCommande, idProduit, prixUnitaireAchat, nbProduit)
-VALUES (@id_nouvelle_commande, 1, 55.00, 2);
-
-SELECT idProduit, stock, estDispo FROM Produits WHERE idProduit = 1;
-SELECT idCommande, totalCommande, statutCommande FROM Commandes WHERE idCommande = @id_nouvelle_commande;
-
--- 3. Valider la commande (déclenche t_a_u_Commandes)
-UPDATE Commandes
-SET statutCommande = 'Validé'
-WHERE idCommande = @id_nouvelle_commande;
-
-SELECT idUtilisateur, pointFidelite FROM Utilisateurs WHERE idUtilisateur = 1;
 
 -- 1. UTILISATEURS
 
@@ -477,7 +459,6 @@ VALUES ('Carte Bancaire');
 INSERT INTO MoyensPaiement (typePaiement)
 VALUES ('PayPal');
 
-USE TheStarLandCompanyBD;
 
 -- Parcelles lunaires
 INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/parcelle-mer-de-la-tranquillite-1.jpeg', TRUE, 1);
@@ -532,9 +513,3 @@ INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/
 INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/pack-colonie-lunaire-2.jpeg', FALSE, 21);
 INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/pack-pionnier-martien-1.jpeg', TRUE, 22);
 INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/pack-pionnier-martien-2.jpeg', FALSE, 22);
-
-
-UPDATE Produits
-SET stock = 0,
-    estDispo = TRUE
-WHERE nomProduit = 'Casque Extravéhiculaire Visière Dorée "Helios-X"';
