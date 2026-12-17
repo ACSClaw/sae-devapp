@@ -24,7 +24,8 @@ $adminActive = $adminActive ?? '';
             <a class="<?= $adminActive === 'produits' ? 'is-active' : '' ?>" href="produits.php">Produits &amp; Stocks</a>
             <a class="<?= $adminActive === 'commandes' ? 'is-active' : '' ?>" href="commandes.php">Commandes</a>
             <a class="<?= $adminActive === 'utilisateurs' ? 'is-active' : '' ?>" href="utilisateurs.php">Utilisateurs</a>
-            <a class="<?= $adminActive === 'Avis' ? 'is-active' : '' ?>" href="avis.php">Avis</a>
+            <a class="<?= $adminActive === 'avis' ? 'is-active' : '' ?>" href="avis.php">Avis</a>
+            <a class="<?= $adminActive === 'promotion' ? 'is-active' : '' ?>" href="promotions.php">Promotions</a>
         </nav>
 
         <div class="admin-sidebar-footer">
