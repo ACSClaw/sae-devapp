@@ -483,6 +483,63 @@ main {
   object-position: center;
 }
 
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: rgba(10, 0, 52, .82);
+  color: #fff;
+  cursor: pointer;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.gallery-arrow:hover {
+  background: #100052;
+}
+
+.gallery-previous {
+  left: 12px;
+}
+
+.gallery-next {
+  right: 12px;
+}
+
+.gallery-thumbnails {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.gallery-thumbnail {
+  flex: 0 0 78px;
+  height: 68px;
+  padding: 3px;
+  border: 1px solid transparent;
+  background: #fff;
+  cursor: pointer;
+}
+
+.gallery-thumbnail[aria-pressed="true"] {
+  border-color: var(--ice);
+}
+
+.gallery-thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .gallery-index {
   position: absolute;
   right: 14px;
@@ -607,6 +664,22 @@ main {
 
 .static-cta span {
   color: var(--violet);
+}
+
+.product-add-button {
+  width: 100%;
+  font: inherit;
+  cursor: pointer;
+}
+
+.product-add-button:disabled {
+  background: #d3d0d6;
+  color: #77727d;
+  cursor: not-allowed;
+}
+
+.product-add-button:disabled span {
+  color: #77727d;
 }
 
 .shipping-note {

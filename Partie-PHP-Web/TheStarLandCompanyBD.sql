@@ -477,3 +477,64 @@ VALUES ('Carte Bancaire');
 INSERT INTO MoyensPaiement (typePaiement)
 VALUES ('PayPal');
 
+USE TheStarLandCompanyBD;
+
+-- Parcelles lunaires
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/parcelle-mer-de-la-tranquillite-1.jpeg', TRUE, 1);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/parcelle-mer-de-la-tranquillite-2.jpeg', FALSE, 1);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/parcelle-cratere-shackleton-1.jpeg', TRUE, 2);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/parcelle-cratere-shackleton-2.jpeg', FALSE, 2);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/parcelle-ocean-des-tempetes-1.jpeg', TRUE, 3);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/parcelle-ocean-des-tempetes-2.jpeg', FALSE, 3);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/parcelle-vallee-taurus-littrow-1.jpeg', TRUE, 4);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/parcelle-vallee-taurus-littrow-2.jpeg', FALSE, 4);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/parcelle-monts-apennins-1.jpeg', TRUE, 5);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/parcelle-monts-apennins-2.jpeg', FALSE, 5);
+
+-- Parcelles martiennes
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/parcelle-olympus-mons-1.jpeg', TRUE, 6);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/parcelle-olympus-mons-2.jpeg', FALSE, 6);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/parcelle-cratere-jezero-1.jpeg', TRUE, 7);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/parcelle-cratere-jezero-2.jpeg', FALSE, 7);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/parcelle-valles-marineris-1.jpeg', TRUE, 8);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/parcelle-valles-marineris-2.jpeg', FALSE, 8);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/parcelle-arcadia-planitia-1.jpeg', TRUE, 9);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/parcelle-arcadia-planitia-2.jpeg', FALSE, 9);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/parcelle-elysium-planitia-1.jpeg', TRUE, 10);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/parcelle-elysium-planitia-2.jpeg', FALSE, 10);
+
+-- Bases et infrastructures
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/base-lunaire-artemis-one-1.jpeg', TRUE, 11);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/base-lunaire-artemis-one-2.jpeg', FALSE, 11);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/base-martienne-ares-alpha-1.jpeg', TRUE, 12);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/base-martienne-ares-alpha-2.jpeg', FALSE, 12);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/avant-poste-selenite-tycho-4-1.jpeg', TRUE, 13);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/avant-poste-selenite-tycho-4-2.jpeg', FALSE, 13);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/biosphere-martienne-chryse-dome-1.jpeg', TRUE, 14);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/biosphere-martienne-chryse-dome-2.jpeg', FALSE, 14);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/passerelle-pressurisee-courte-1.jpeg', TRUE, 15);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/passerelle-pressurisee-courte-2.jpeg', FALSE, 15);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/satellite-phobos-eye-1.jpeg', TRUE, 16);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/satellite-phobos-eye-2.jpeg', FALSE, 16);
+
+-- Combinaisons et casque
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/combinaison-lunaire-selene-mk-iv-1.jpeg', TRUE, 17);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/combinaison-lunaire-selene-mk-iv-2.jpeg', FALSE, 17);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/combinaison-martienne-ares-vanguard-pro-1.jpeg', TRUE, 18);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/combinaison-martienne-ares-vanguard-pro-2.jpeg', FALSE, 18);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/combinaison-entrainement-nova-trainer-1.jpeg', TRUE, 19);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/combinaison-entrainement-nova-trainer-2.jpeg', FALSE, 19);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/casque-helios-x-1.jpeg', TRUE, 20);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/casque-helios-x-2.jpeg', FALSE, 20);
+
+-- Packs
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/pack-colonie-lunaire-1.jpeg', TRUE, 21);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/pack-colonie-lunaire-2.jpeg', FALSE, 21);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/pack-pionnier-martien-1.jpeg', TRUE, 22);
+INSERT INTO ImagesProduits (urlImage, estPrincipale, idProduit) VALUES ('assets/images/pack-pionnier-martien-2.jpeg', FALSE, 22);
+
+
+UPDATE Produits
+SET stock = 0,
+    estDispo = TRUE
+WHERE nomProduit = 'Casque Extravéhiculaire Visière Dorée "Helios-X"';

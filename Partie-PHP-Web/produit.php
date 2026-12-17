@@ -35,6 +35,9 @@ require __DIR__ . '/includes/header.php';
 <?php else: ?>
     <?php
     $productId = (int) $product['idProduit'];
+    $stmtImages = $conn->prepare('SELECT urlImage FROM ImagesProduits WHERE idProduit = ? ORDER BY estPrincipale DESC, idImageProduit ASC');
+    $stmtImages->execute([$productId]);
+    $productImages = $stmtImages->fetchAll(PDO::FETCH_COLUMN);
     $price = (float) $product['prixProduit'];
     if ($product['pourcentage'] !== null && date('Y-m-d') >= $product['dateDebut'] && date('Y-m-d') <= $product['dateFin']) {
         $price *= 1 - (float) $product['pourcentage'] / 100;
@@ -56,14 +59,60 @@ require __DIR__ . '/includes/header.php';
     <div class="breadcrumbs"><a href="index.php">Accueil</a><span>/</span><a href="categories.php?cat=<?= (int) $product['idCategorie'] ?>"><?= htmlspecialchars($product['nomCategorie'], ENT_QUOTES, 'UTF-8') ?></a><span>/</span><span><?= htmlspecialchars($product['nomProduit'], ENT_QUOTES, 'UTF-8') ?></span></div>
     <div class="product-layout">
         <div class="product-gallery">
-            <div class="gallery-main<?= empty($product['urlImage']) ? ' image-placeholder' : '' ?>">
-                <?php if (!empty($product['urlImage'])): ?>
-                    <img src="<?= htmlspecialchars($product['urlImage'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($product['nomProduit'], ENT_QUOTES, 'UTF-8') ?>">
+            <div class="gallery-main<?= empty($productImages) ? ' image-placeholder' : '' ?>">
+                <?php if (!empty($productImages)): ?>
+                    <img id="gallery-image" src="<?= htmlspecialchars($productImages[0], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($product['nomProduit'], ENT_QUOTES, 'UTF-8') ?>">
+                    <?php if (count($productImages) > 1): ?>
+                        <button class="gallery-arrow gallery-previous" type="button" data-gallery-step="-1" aria-label="Image précédente">‹</button>
+                        <button class="gallery-arrow gallery-next" type="button" data-gallery-step="1" aria-label="Image suivante">›</button>
+                    <?php endif; ?>
                 <?php else: ?>
                     <span>Image du produit</span>
                 <?php endif; ?>
-                <span class="gallery-index">01</span>
+                <?php if (count($productImages) > 1): ?>
+                    <span class="gallery-index" id="gallery-index" aria-live="polite">01 / <?= str_pad((string) count($productImages), 2, '0', STR_PAD_LEFT) ?></span>
+                <?php endif; ?>
             </div>
+            <?php if (count($productImages) > 1): ?>
+                <div class="gallery-thumbnails" aria-label="Aperçu des images du produit">
+                    <?php foreach ($productImages as $imageIndex => $imagePath): ?>
+                        <button class="gallery-thumbnail" type="button" data-gallery-index="<?= (int) $imageIndex ?>" aria-label="Afficher l’image <?= (int) $imageIndex + 1 ?>" aria-pressed="<?= $imageIndex === 0 ? 'true' : 'false' ?>">
+                            <img src="<?= htmlspecialchars($imagePath, ENT_QUOTES, 'UTF-8') ?>" alt="">
+                        </button>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+            <?php if (count($productImages) > 1): ?>
+                <script>
+                    const galleryImages = <?= json_encode($productImages, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;
+                    const galleryImage = document.getElementById('gallery-image');
+                    const galleryIndex = document.getElementById('gallery-index');
+                    const galleryThumbnails = document.querySelectorAll('.gallery-thumbnail');
+                    let currentGalleryIndex = 0;
+
+                    function showGalleryImage(index) {
+                        currentGalleryIndex = (index + galleryImages.length) % galleryImages.length;
+                        galleryImage.src = galleryImages[currentGalleryIndex];
+                        galleryIndex.textContent = `${String(currentGalleryIndex + 1).padStart(2, '0')} / ${String(galleryImages.length).padStart(2, '0')}`;
+
+                        galleryThumbnails.forEach((thumbnail, thumbnailIndex) => {
+                            thumbnail.setAttribute('aria-pressed', String(thumbnailIndex === currentGalleryIndex));
+                        });
+                    }
+
+                    document.querySelectorAll('.gallery-arrow').forEach((button) => {
+                        button.addEventListener('click', () => {
+                            showGalleryImage(currentGalleryIndex + Number(button.dataset.galleryStep));
+                        });
+                    });
+
+                    galleryThumbnails.forEach((thumbnail) => {
+                        thumbnail.addEventListener('click', () => {
+                            showGalleryImage(Number(thumbnail.dataset.galleryIndex));
+                        });
+                    });
+                </script>
+            <?php endif; ?>
             <div class="purchase-row">
                 <label class="visually-hidden" for="product-quantity">Quantité</label>
                 <input id="product-quantity" class="fake-quantity" type="number" name="quantite" min="1" max="<?= max(1, (int) $product['stock']) ?>" value="1" <?= (!$product['estDispo'] || (int) $product['stock'] < 1) ? 'disabled' : '' ?>>
@@ -79,7 +128,7 @@ require __DIR__ . '/includes/header.php';
                 <?php if ($product['surfaceProduit'] !== null): ?><p>Surface : <?= number_format((float) $product['surfaceProduit'], 2, ',', ' ') ?> ha</p><?php endif; ?>
                 <p><?= (!$product['estDispo'] || (int) $product['stock'] < 1) ? 'Indisponible' : 'En stock : ' . (int) $product['stock'] ?></p>
             </div>
-            <div class="static-cta<?= (!$product['estDispo'] || (int) $product['stock'] < 1) ? ' is-disabled' : '' ?>">Ajouter au panier <span>↗</span></div>
+            <button type="button" class="static-cta product-add-button" <?= (!$product['estDispo'] || (int) $product['stock'] < 1) ? 'disabled' : '' ?>>Ajouter au panier <span>↗</span></button>
             <p class="shipping-note">Livraison offerte dès 150 € d’achat</p>
         </div>
     </div>
