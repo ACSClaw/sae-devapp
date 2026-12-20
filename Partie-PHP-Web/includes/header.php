@@ -26,6 +26,7 @@ $activeSub = (int) ($_GET['sub'] ?? 0);
 
 // Booléen réutilisé plus bas pour afficher soit « Bonjour ... », soit l'icône de connexion.
 $estConnecte = isset($_SESSION['idUtilisateur']);
+$nbArticlesPanier = array_sum($_SESSION['panier'] ?? []);
 // Valeurs par défaut si la page appelante n'a pas défini de titre / d'onglet actif.
 $pageTitle =$pageTitle ?? 'The Star Land Company';
 $activePage =$activePage ?? '';
@@ -105,7 +106,7 @@ $imagePath = 'assets/images/v1.webp';$altText = 'The Star Land Company';
                             <?php endif; ?>
                         </div>
                     </div>
-                    <a class="utility-icon cart-icon" href="panier.php" aria-label="Panier"><span class="cart-count">0</span></a>
+                    <a class="utility-icon cart-icon" href="panier.php" aria-label="Panier"><span class="cart-count"><?= (int) $nbArticlesPanier ?></span></a>
                 </div>
             </div>
         </div>

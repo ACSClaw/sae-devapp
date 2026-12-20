@@ -57,7 +57,7 @@ require __DIR__ . '/includes/header.php';
     ?>
 <section class="product-detail section-wrap">
     <div class="breadcrumbs"><a href="index.php">Accueil</a><span>/</span><a href="categories.php?cat=<?= (int) $product['idCategorie'] ?>"><?= htmlspecialchars($product['nomCategorie'], ENT_QUOTES, 'UTF-8') ?></a><span>/</span><span><?= htmlspecialchars($product['nomProduit'], ENT_QUOTES, 'UTF-8') ?></span></div>
-    <div class="product-layout">
+    <form class="product-layout" method="post" action="panier.php">
         <div class="product-gallery">
             <div class="gallery-main<?= empty($productImages) ? ' image-placeholder' : '' ?>">
                 <?php if (!empty($productImages)): ?>
@@ -114,6 +114,8 @@ require __DIR__ . '/includes/header.php';
                 </script>
             <?php endif; ?>
             <div class="purchase-row">
+                <input type="hidden" name="action" value="ajouter">
+                <input type="hidden" name="idProduit" value="<?= $productId ?>">
                 <label class="visually-hidden" for="product-quantity">Quantité</label>
                 <input id="product-quantity" class="fake-quantity" type="number" name="quantite" min="1" max="<?= max(1, (int) $product['stock']) ?>" value="1" <?= (!$product['estDispo'] || (int) $product['stock'] < 1) ? 'disabled' : '' ?>>
             </div>
@@ -128,10 +130,10 @@ require __DIR__ . '/includes/header.php';
                 <?php if ($product['surfaceProduit'] !== null): ?><p>Surface : <?= number_format((float) $product['surfaceProduit'], 2, ',', ' ') ?> ha</p><?php endif; ?>
                 <p><?= (!$product['estDispo'] || (int) $product['stock'] < 1) ? 'Indisponible' : 'En stock : ' . (int) $product['stock'] ?></p>
             </div>
-            <button type="button" class="static-cta product-add-button" <?= (!$product['estDispo'] || (int) $product['stock'] < 1) ? 'disabled' : '' ?>>Ajouter au panier <span>↗</span></button>
+            <button type="submit" class="static-cta product-add-button" <?= (!$product['estDispo'] || (int) $product['stock'] < 1) ? 'disabled' : '' ?>>Ajouter au panier <span>↗</span></button>
             <p class="shipping-note">Livraison offerte dès 150 € d’achat</p>
         </div>
-    </div>
+    </form>
     <section class="often-bought"><div class="section-heading"><div><span class="eyebrow">Complétez votre équipement</span><h2>Dans le même univers</h2></div><a class="text-link" href="categories.php?sub=<?= (int) $product['idSousCategorie'] ?>">Tout voir <span>↗</span></a></div>
         <?php if ($relatedProducts): ?>
             <div class="related-grid">
